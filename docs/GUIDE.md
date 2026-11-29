@@ -207,12 +207,23 @@ The installers are in the `dist/` folder: `.rpm` for Fedora and `.deb` for Ubunt
 
 > ⚠️ This follows Mullvad's own Windows build steps, but we haven't run it ourselves yet. If you try it, please [tell us how it went](https://github.com/abdullaabdullazade/burrow-vpn/issues).
 
-Install, in this order: [Git for Windows](https://git-scm.com/download/win), [Visual Studio Build Tools 2022](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) (tick **"Desktop development with C++"**), [Rust](https://rustup.rs), [Node.js LTS](https://nodejs.org), and [protoc](https://github.com/protocolbuffers/protobuf/releases) (unzip to `C:\protoc` and add `C:\protoc\bin` to PATH).
+**1. Install the tools.** Open **PowerShell as administrator** (right-click → *Run as administrator*) and run:
 
-Then open **Git Bash** and run:
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Rustlang.Rustup
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Google.Protobuf
+winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+The last one takes 10–20 minutes. When everything is done, **restart the computer**.
+
+**2. Build.** Open **Git Bash** from the Start menu and run (use your own two values):
 
 ```bash
-git clone https://github.com/abdullaabdullazade/burrow-vpn.git
+git config --global core.longpaths true
+git clone --recurse-submodules https://github.com/abdullaabdullazade/burrow-vpn.git
 cd burrow-vpn
 ./scripts/setup-rust windows
 export BURROW_API_HOST=vpn.203-0-113-10.sslip.io
