@@ -126,12 +126,13 @@ export BURROW_API_IP=203.0.113.10
 |---|---|---|
 | Android APK | `./scripts/setup-rust android && cd android && ./gradlew assembleOssProdDebug` | ✅ built and checked |
 | Linux (.rpm / .deb) | `./scripts/setup-rust linux && ./build.sh --optimize --disable-update-notification` | ✅ built and checked |
-| Windows (.exe) | `./build.sh --optimize` in Git Bash | ⚠️ not tested yet |
+| Windows (.exe) | `./scripts/setup-rust windows && ./build.sh --optimize` in Git Bash | ✅ built, installed and connected (Windows 11 x64) |
 | Linux daemon + CLI only | `cargo build --release -p mullvad-daemon -p mullvad-cli` | ✅ connected end to end |
 
 System packages, the Android SDK/NDK and Windows tooling are covered in the [guide](docs/GUIDE.md#7-build-the-apps).
 
 > Don't run Burrow alongside the official Mullvad app on the same machine. Both manage the same firewall tables.
+> On Windows, installing Burrow over an existing Mullvad install replaces it but keeps the old settings (location, ports, multihop). Run `mullvad reset-settings` once after installing, or the app may say *"The selected WireGuard port is not supported"*.
 
 ### 3. Connect
 

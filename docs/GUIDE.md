@@ -203,9 +203,9 @@ The installers are in the `dist/` folder: `.rpm` for Fedora and `.deb` for Ubunt
 </details>
 
 <details>
-<summary><b>🪟 Windows app</b> — not tested yet</summary>
+<summary><b>🪟 Windows app</b></summary>
 
-> ⚠️ This follows Mullvad's own Windows build steps, but we haven't run it ourselves yet. If you try it, please [tell us how it went](https://github.com/abdullaabdullazade/burrow-vpn/issues).
+> ✅ Built, installed and connected end to end on Windows 11 (x64). The first build takes 20–40 minutes; later builds are much faster.
 
 **1. Install the tools.** Open **PowerShell as administrator** (right-click → *Run as administrator*) and run:
 
@@ -217,7 +217,7 @@ winget install -e --id Google.Protobuf
 winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 
-The last one takes 10–20 minutes. When everything is done, **restart the computer**.
+The last one takes 10–20 minutes (it can sit on the *Win11SDK* package for a while, that's normal). When everything is done, **restart the computer**. If you skip the restart, `protoc` and `cargo` won't be on `PATH` yet and the build stops with *protoc not found*.
 
 **2. Build.** Open **Git Bash** from the Start menu and run (use your own two values):
 
@@ -232,6 +232,14 @@ export BURROW_API_IP=203.0.113.10
 ```
 
 The installer `.exe` ends up in `dist/`.
+
+**3. Coming from the official Mullvad app?** The installer replaces it, but its old settings stay behind (chosen country, WireGuard port, multihop). Burrow then can't find a matching server and shows *"The selected WireGuard port is not supported"*. Fix it once, in Git Bash or PowerShell:
+
+```bash
+"/c/Program Files/Burrow VPN/resources/mullvad.exe" reset-settings
+```
+
+This keeps you logged in and switches back to Burrow's defaults (any server, Shadowsocks).
 
 </details>
 
