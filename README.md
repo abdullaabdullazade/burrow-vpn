@@ -8,7 +8,7 @@
 Self-hosted WireGuard with Shadowsocks obfuscation that gets through DPI.</p>
 
 <p align="center">
-  <a href="https://github.com/abdullaabdullazade/burrow/actions/workflows/ci.yml"><img src="https://github.com/abdullaabdullazade/burrow/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/abdullaabdullazade/burrow-vpn/actions/workflows/ci.yml"><img src="https://github.com/abdullaabdullazade/burrow-vpn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
 </p>
 
@@ -86,8 +86,8 @@ The short version:
 You need Ubuntu 22.04 or 24.04, a public IPv4 address and a hostname that points at the server. No domain? A free `name.1-2-3-4.sslip.io` name works, where `1-2-3-4` is your IP with dashes.
 
 ```bash
-git clone https://github.com/abdullaabdullazade/burrow.git
-cd burrow/selfhost/deploy
+git clone https://github.com/abdullaabdullazade/burrow-vpn.git
+cd burrow-vpn/selfhost/deploy
 sudo API_HOST=vpn.example.com ./install.sh
 ```
 

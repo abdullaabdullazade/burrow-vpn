@@ -120,8 +120,8 @@ In the server terminal (section 3), run these three commands one by one. Replace
 
 ```bash
 apt update && apt install -y git
-git clone https://github.com/abdullaabdullazade/burrow.git
-cd burrow/selfhost/deploy && API_HOST=vpn.203-0-113-10.sslip.io ./install.sh
+git clone https://github.com/abdullaabdullazade/burrow-vpn.git
+cd burrow-vpn/selfhost/deploy && API_HOST=vpn.203-0-113-10.sslip.io ./install.sh
 ```
 
 The installer takes 3–5 minutes. It:
@@ -200,13 +200,13 @@ Only one person needs to do this. After that, share the files (section 9).
 On the computer you'll build on, open a terminal and run:
 
 ```bash
-git clone https://github.com/abdullaabdullazade/burrow.git
-cd burrow
+git clone https://github.com/abdullaabdullazade/burrow-vpn.git
+cd burrow-vpn
 ```
 
 > No `git`? Ubuntu: `sudo apt install git`. Fedora: `sudo dnf install git`. Windows: install [Git for Windows](https://git-scm.com/download/win).
 
-Every build command below is run from this `burrow` folder.
+Every build command below is run from this `burrow-vpn` folder.
 
 ### Install Rust (needed for every app)
 
@@ -308,7 +308,7 @@ The installers land in the `dist/` folder:
 
 ### 7.3 Windows computer
 
-> ⚠️ The Windows build follows Mullvad's upstream build process with the same two variables. We haven't tested it end to end yet. If you try it, please [open an issue](https://github.com/abdullaabdullazade/burrow/issues) and tell us how it went.
+> ⚠️ The Windows build follows Mullvad's upstream build process with the same two variables. We haven't tested it end to end yet. If you try it, please [open an issue](https://github.com/abdullaabdullazade/burrow-vpn/issues) and tell us how it went.
 
 **Step 1: install these, in this order**
 
@@ -321,8 +321,8 @@ The installers land in the `dist/` folder:
 **Step 2: build.** Open **Git Bash**, then:
 
 ```bash
-git clone https://github.com/abdullaabdullazade/burrow.git
-cd burrow
+git clone https://github.com/abdullaabdullazade/burrow-vpn.git
+cd burrow-vpn
 ./scripts/setup-rust windows
 rustup target add i686-pc-windows-msvc
 export BURROW_API_HOST=vpn.203-0-113-10.sslip.io
@@ -391,4 +391,4 @@ Each code allows 5 devices. To cut someone off, run `burrow-admin delete <their 
 | Build error **"BURROW_API_IP is not a valid IPv4 address"** | Typo in the IP | It must be four numbers with dots, e.g. `203.0.113.10`. |
 | The app connects to the wrong server or shows "vpn.example.com" | Built without the two variables | Run the two `export` lines in the **same terminal** right before building, then build again. |
 
-Still stuck? [Open an issue](https://github.com/abdullaabdullazade/burrow/issues) with what you ran and the exact error. Remove your IP and codes before posting.
+Still stuck? [Open an issue](https://github.com/abdullaabdullazade/burrow-vpn/issues) with what you ran and the exact error. Remove your IP and codes before posting.

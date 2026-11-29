@@ -10,7 +10,7 @@
     "email": "89068450+abdullaabdullazade@users.noreply.github.com"
   },
   "type": "module",
-  "repository": "https://github.com/abdullaabdullazade/burrow",
+  "repository": "https://github.com/abdullaabdullazade/burrow-vpn",
   "license": "GPL-3.0-or-later",
   "dependencies": {
     "@grpc/grpc-js": "^1.14.5",

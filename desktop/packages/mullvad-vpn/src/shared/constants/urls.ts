@@ -1,6 +1,6 @@
 // Burrow: links point at the project repository instead of the Mullvad website.
 // Only these URLs may be opened from the app (see main/index.ts).
-const repo = 'https://github.com/abdullaabdullazade/burrow';
+const repo = 'https://github.com/abdullaabdullazade/burrow-vpn';
 
 export const urls = {
   purchase: `${repo}#setup`,

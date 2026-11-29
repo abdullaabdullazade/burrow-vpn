@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name" translatable="false">Burrow VPN</string>
     <string name="voucher_hint" translatable="false">XXXX-XXXX-XXXX-XXXX</string>
-    <string name="account_url" translatable="false">https://github.com/abdullaabdullazade/burrow</string>
-    <string name="download_url" translatable="false">https://github.com/abdullaabdullazade/burrow/releases</string>
+    <string name="account_url" translatable="false">https://github.com/abdullaabdullazade/burrow-vpn</string>
+    <string name="download_url" translatable="false">https://github.com/abdullaabdullazade/burrow-vpn/releases</string>
     <string name="market_uri" translatable="false">market://details?id=%s</string>
-    <string name="faqs_and_guides_url" translatable="false">https://github.com/abdullaabdullazade/burrow#readme</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/abdullaabdullazade/burrow#good-to-know</string>
-    <string name="lockdown_url" translatable="false">https://github.com/abdullaabdullazade/burrow#readme</string>
+    <string name="faqs_and_guides_url" translatable="false">https://github.com/abdullaabdullazade/burrow-vpn#readme</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/abdullaabdullazade/burrow-vpn#good-to-know</string>
+    <string name="lockdown_url" translatable="false">https://github.com/abdullaabdullazade/burrow-vpn#readme</string>
     <string name="split_tunneling" translatable="false">Split tunneling</string>
     <string name="wireguard" translatable="false">WireGuard</string>
     <string name="socks5_remote" translatable="false">SOCKS5</string>
