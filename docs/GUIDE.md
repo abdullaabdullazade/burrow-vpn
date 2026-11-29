@@ -167,7 +167,7 @@ burrow-admin add 365
 It prints something like:
 
 ```
-4285618538920010 expires 2027-11-29T18:20:02Z
+1234567890123456 expires 2027-11-29T18:20:02Z
 ```
 
 That number is the **login code** for one person. `365` is how many days it's valid. One code works on up to **5 devices**.
@@ -175,8 +175,8 @@ That number is the **login code** for one person. `365` is how many days it's va
 | Task | Command |
 |---|---|
 | See all codes and their devices | `burrow-admin list` |
-| Add 30 more days to a code | `burrow-admin extend 4285618538920010 30` |
-| Delete a code (disconnects its devices) | `burrow-admin delete 4285618538920010` |
+| Add 30 more days to a code | `burrow-admin extend 1234567890123456 30` |
+| Delete a code (disconnects its devices) | `burrow-admin delete 1234567890123456` |
 
 Treat codes like passwords. Anyone who has one can use your server.
 
