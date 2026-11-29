@@ -8,11 +8,11 @@ set -euo pipefail
 A="http://127.0.0.1:8962"
 
 case "${1:-}" in
-  add)    curl -fsS -X POST "$A/accounts?days=${2:-30}" | python3 -c 'import sys,json;a=json.load(sys.stdin);print(a["number"], "expires", a["expiry"])' ;;
+  add)    curl -fsS -X POST "$A/accounts?days=${2:-30}" | python3 -c 'import sys,json;a=json.load(sys.stdin);print(a["number"], "valid until", a["expiry"][:10])' ;;
   list)   curl -fsS "$A/accounts" | python3 -c '
 import sys,json
 for n,a in json.load(sys.stdin).items():
-    print(n, "expires", a["expiry"], "devices:", ", ".join(d["name"] for d in a["devices"] or []) or "-")' ;;
+    print(n, "valid until", a["expiry"][:10], " devices:", ", ".join(d["name"] for d in a["devices"] or []) or "-")' ;;
   extend) curl -fsS -X POST "$A/accounts/${2:?number}/extend?days=${3:?days}" >/dev/null && echo ok ;;
   delete) curl -fsS -X DELETE "$A/accounts/${2:?number}" && echo ok ;;
   *)      sed -n '2,7p' "$0"; exit 1 ;;
