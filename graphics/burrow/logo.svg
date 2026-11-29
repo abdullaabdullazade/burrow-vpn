@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Burrow</title>
+  <!-- badge -->
+  <circle cx="256" cy="256" r="248" fill="#192E45"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#FFD524" stroke-width="10"/>
+  <clipPath id="inner"><circle cx="256" cy="256" r="222"/></clipPath>
+  <g clip-path="url(#inner)">
+    <!-- night sky glow -->
+    <circle cx="256" cy="300" r="190" fill="#22405F"/>
+    <!-- ground -->
+    <rect x="0" y="372" width="512" height="160" fill="#3E2A1C"/>
+    <!-- mound -->
+    <path d="M70 380 C110 250 180 196 256 196 C332 196 402 250 442 380 Z" fill="#8B5A2B"/>
+    <path d="M110 380 C140 282 196 236 256 236 C316 236 372 282 402 380 Z" fill="#A86E37"/>
+    <!-- tunnel entrance -->
+    <path d="M186 380 L186 330 A70 70 0 0 1 326 330 L326 380 Z" fill="#0E1C2B"/>
+    <path d="M206 380 L206 334 A50 50 0 0 1 306 334 L306 380 Z" fill="#081521"/>
+    <!-- light at the end of the tunnel -->
+    <circle cx="256" cy="346" r="15" fill="#FFD524"/>
+    <circle cx="256" cy="346" r="27" fill="#FFD524" opacity="0.18"/>
+    <!-- loose dirt -->
+    <circle cx="150" cy="356" r="7" fill="#6B4423"/>
+    <circle cx="372" cy="350" r="8" fill="#6B4423"/>
+    <circle cx="350" cy="372" r="5" fill="#6B4423"/>
+    <circle cx="166" cy="374" r="5" fill="#6B4423"/>
+    <!-- ground line -->
+    <rect x="0" y="378" width="512" height="6" fill="#2B1C12"/>
+    <!-- stars -->
+    <circle cx="150" cy="150" r="4" fill="#FFD524"/>
+    <circle cx="352" cy="128" r="3" fill="#FFD524"/>
+    <circle cx="390" cy="196" r="3.5" fill="#FFD524"/>
+    <circle cx="118" cy="226" r="3" fill="#FFD524"/>
+  </g>
+</svg>

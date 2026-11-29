@@ -8,9 +8,42 @@ pub mod env {
     pub const SIGSUM_TRUSTED_PUBKEYS_VAR: &str = "MULLVAD_SIGSUM_TRUSTED_PUBKEYS";
 }
 
-pub const API_HOST_DEFAULT: &str = "api.mullvad.net";
+/// Your API host, set at build time: `BURROW_API_HOST=vpn.example.com`.
+/// It needs a Let's Encrypt certificate (the client pins ISRG Root X1).
+pub const API_HOST_DEFAULT: &str = match option_env!("BURROW_API_HOST") {
+    Some(host) => host,
+    None => "vpn.example.com",
+};
 pub const PARTNER_API_HOST_DEFAULT: &str = "partner.mullvad.net";
-pub const API_IP_DEFAULT: IpAddr = IpAddr::V4(Ipv4Addr::new(45, 83, 223, 196));
+/// Your server's IPv4 address, set at build time: `BURROW_API_IP=203.0.113.10`.
+/// Used to reach the API before DNS is available.
+pub const API_IP_DEFAULT: IpAddr = IpAddr::V4(match option_env!("BURROW_API_IP") {
+    Some(ip) => parse_ipv4(ip),
+    None => Ipv4Addr::new(203, 0, 113, 10),
+});
+
+/// Parse a dotted-quad IPv4 address at compile time.
+const fn parse_ipv4(s: &str) -> Ipv4Addr {
+    let b = s.as_bytes();
+    let mut octets = [0u8; 4];
+    let (mut i, mut part, mut value, mut digits) = (0, 0, 0u32, 0);
+    while i <= b.len() {
+        if i == b.len() || b[i] == b'.' {
+            assert!(digits > 0 && value <= 255 && part < 4, "BURROW_API_IP is not a valid IPv4 address");
+            octets[part] = value as u8;
+            part += 1;
+            value = 0;
+            digits = 0;
+        } else {
+            assert!(b[i].is_ascii_digit(), "BURROW_API_IP is not a valid IPv4 address");
+            value = value * 10 + (b[i] - b'0') as u32;
+            digits += 1;
+        }
+        i += 1;
+    }
+    assert!(part == 4, "BURROW_API_IP is not a valid IPv4 address");
+    Ipv4Addr::new(octets[0], octets[1], octets[2], octets[3])
+}
 pub const API_PORT_DEFAULT: u16 = 443;
 pub const SIGSUM_TRUSTED_PUBKEYS_DEFAULT: &str = include_str!("trusted-sigsum-signing-pubkeys");
 

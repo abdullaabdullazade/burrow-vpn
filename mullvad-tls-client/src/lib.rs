@@ -18,13 +18,18 @@ pub use rustls::ClientConfig;
 ///
 /// * TLS 1.3 only.
 /// * Certificate pinning to ISRG Root X1, the Let's Encrypt root.
-/// * Post-quantum safe. Offers only `X25519MLKEM768` as key exchange.
-/// * SNI disabled.
+/// * Prefers post-quantum `X25519MLKEM768`, falls back to `X25519`.
+/// * SNI enabled (self-hosted API behind a shared reverse proxy).
 /// * No TLS session tickets.
 pub fn api() -> &'static ClientConfig {
     static CONFIG: LazyLock<ClientConfig> = LazyLock::new(|| {
+        // Self-hosted API: offer X25519MLKEM768 first but fall back to X25519,
+        // since a stock nginx/OpenSSL 3.0 does not support ML-KEM yet.
         let provider = rustls::crypto::CryptoProvider {
-            kx_groups: vec![rustls::crypto::aws_lc_rs::kx_group::X25519MLKEM768],
+            kx_groups: vec![
+                rustls::crypto::aws_lc_rs::kx_group::X25519MLKEM768,
+                rustls::crypto::aws_lc_rs::kx_group::X25519,
+            ],
             ..rustls::crypto::aws_lc_rs::default_provider()
         };
         let mut config = client_config(
@@ -32,8 +37,8 @@ pub fn api() -> &'static ClientConfig {
             Some(provider),
             Arc::clone(&cert::LE_ROOT_STORE),
         );
-        // The server presents a certificate for the domain without being asked.
-        config.enable_sni = false;
+        // A shared reverse proxy picks the certificate by SNI.
+        config.enable_sni = true;
         config
     });
 
@@ -91,10 +96,10 @@ fn client_config(
 mod tests {
     use super::*;
 
-    /// The API configuration keeps the hostname out of the ClientHello.
+    /// The API configuration sends SNI so a shared reverse proxy can route it.
     #[test]
-    fn api_config_disables_sni() {
-        assert!(!api().enable_sni);
+    fn api_config_enables_sni() {
+        assert!(api().enable_sni);
     }
 
     /// No ALPN is set. `hyper_rustls::with_tls_config` panics if any is, and
@@ -104,19 +109,26 @@ mod tests {
         assert!(api().alpn_protocols.is_empty());
     }
 
-    /// The API accepts nothing but the post-quantum hybrid.
+    /// The API prefers the post-quantum hybrid and falls back to X25519.
     #[test]
-    fn api_config_offers_only_post_quantum_kx() {
+    fn api_config_prefers_post_quantum_kx() {
         let config = api();
-        let kx_groups = &config.crypto_provider().kx_groups;
-        assert_eq!(kx_groups.len(), 1);
+        let names: Vec<_> = config
+            .crypto_provider()
+            .kx_groups
+            .iter()
+            .map(|g| g.name())
+            .collect();
         assert_eq!(
-            kx_groups[0].name(),
-            rustls::crypto::aws_lc_rs::kx_group::X25519MLKEM768.name()
+            names,
+            [
+                rustls::crypto::aws_lc_rs::kx_group::X25519MLKEM768.name(),
+                rustls::crypto::aws_lc_rs::kx_group::X25519.name(),
+            ]
         );
     }
 
-    /// Both pinned configurations reach hosts that need no SNI.
+    /// The releases configuration reaches a host that needs no SNI.
     #[cfg(feature = "releases-cdn")]
     #[test]
     fn releases_config_disables_sni() {

@@ -240,23 +240,20 @@ impl From<String> for SplitApp {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            // Self-hosted: any relay in our own relay list will do.
             relay_settings: RelaySettings::Normal(RelayConstraints {
-                location: Constraint::Only(LocationConstraint::Location(
-                    GeographicLocationConstraint::Country("se".to_owned()),
-                )),
+                location: Constraint::Any,
                 wireguard_constraints: WireguardConstraints {
-                    entry_location: Constraint::Only(LocationConstraint::Location(
-                        GeographicLocationConstraint::Country("se".to_owned()),
-                    )),
+                    entry_location: Constraint::Any,
                     ..Default::default()
                 },
                 ..Default::default()
             }),
-            // We only want to set this flag to true if the settings file hasn't been
-            // created yet so that we don't affect existing users' relay settings.
-            update_default_location: true,
+            update_default_location: false,
+            // Plain WireGuard is throttled by DPI on many networks; Shadowsocks
+            // gets through. Relays run ssserver (aes-256-gcm, "mullvad").
             obfuscation_settings: ObfuscationSettings {
-                selected_obfuscation: SelectedObfuscation::Auto,
+                selected_obfuscation: SelectedObfuscation::Shadowsocks,
                 ..Default::default()
             },
             custom_lists: CustomListsSettings::default(),

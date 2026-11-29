@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Manage accounts on the self-hosted API (talks to the admin port on localhost).
+#   burrow-admin add [days]          create an account, prints the 16-digit number
+#   burrow-admin list                list accounts and their devices
+#   burrow-admin extend <number> <days>
+#   burrow-admin delete <number>     remove the account and its WireGuard peers
+set -euo pipefail
+A="http://127.0.0.1:8962"
+
+case "${1:-}" in
+  add)    curl -fsS -X POST "$A/accounts?days=${2:-30}" | python3 -c 'import sys,json;a=json.load(sys.stdin);print(a["number"], "expires", a["expiry"])' ;;
+  list)   curl -fsS "$A/accounts" | python3 -c '
+import sys,json
+for n,a in json.load(sys.stdin).items():
+    print(n, "expires", a["expiry"], "devices:", ", ".join(d["name"] for d in a["devices"] or []) or "-")' ;;
+  extend) curl -fsS -X POST "$A/accounts/${2:?number}/extend?days=${3:?days}" >/dev/null && echo ok ;;
+  delete) curl -fsS -X DELETE "$A/accounts/${2:?number}" && echo ok ;;
+  *)      sed -n '2,7p' "$0"; exit 1 ;;
+esac

@@ -26,7 +26,8 @@ use crate::DaemonEventSender;
 // any effect on the api call. The default host name `am.i.mullvad.net` will
 // always be used in release mode.
 static MULLVAD_CONNCHECK_HOST: LazyLock<String> = LazyLock::new(|| {
-    const DEFAULT_CONNCHECK_HOST: &str = "am.i.mullvad.net";
+    // Conncheck lives on the API host (`ipv4.<host>/json`).
+    const DEFAULT_CONNCHECK_HOST: &str = mullvad_api::API_HOST_DEFAULT;
     let conncheck_host_var = std::env::var("MULLVAD_CONNCHECK_HOST").ok();
     let host = if cfg!(feature = "api-override") {
         match conncheck_host_var.as_deref() {

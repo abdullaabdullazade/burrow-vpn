@@ -12,8 +12,9 @@ pub const DEFAULT_ROTATION_INTERVAL: Duration = MAX_ROTATION_INTERVAL;
 #[serde(rename_all = "lowercase")]
 #[cfg_attr(feature = "clap", derive(clap::ValueEnum))]
 pub enum QuantumResistantState {
-    #[default]
     On,
+    // Self-hosted relays do not run the ephemeral-peer (PQ) negotiation service.
+    #[default]
     Off,
 }
 
