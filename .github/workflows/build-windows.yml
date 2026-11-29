@@ -1,0 +1,71 @@
+name: Build Windows app
+
+# Builds the Windows installer for YOUR server. Run it from Actions → "Build
+# Windows app" → Run workflow, then download the installer from the run page.
+#
+# Run it in a PRIVATE copy of this repository: on a public repository anyone
+# can see the run, and anyone signed in to GitHub can download its artifacts.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   BURROW_API_HOST      your server name, e.g. vpn.203-0-113-10.sslip.io
+#   BURROW_API_IP        your server IP, e.g. 203.0.113.10
+#   ARTIFACT_PASSWORD    optional; if set, the installer is uploaded inside an
+#                        encrypted 7z archive (open it with 7-Zip)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      BURROW_API_HOST: ${{ secrets.BURROW_API_HOST }}
+      BURROW_API_IP: ${{ secrets.BURROW_API_IP }}
+      ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+    steps:
+      - name: Check secrets
+        shell: bash
+        run: |
+          missing=0
+          for v in BURROW_API_HOST BURROW_API_IP; do
+            if [ -z "${!v}" ]; then echo "::error::repository secret $v is not set"; missing=1; fi
+          done
+          exit $missing
+
+      # Git on Windows limits paths to 260 characters by default.
+      - run: git config --system core.longpaths true
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: ./.github/actions/mullvad-build-env
+        with:
+          rustup-components: ""
+
+      - name: Build
+        shell: bash
+        run: ./build.sh --optimize
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir out
+          if [ -n "$ARTIFACT_PASSWORD" ]; then
+            7z a -t7z -mhe=on "-p$ARTIFACT_PASSWORD" out/burrow-windows.7z ./dist/*.exe
+          else
+            cp dist/*.exe out/
+          fi
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: burrow-windows
+          path: out/
+          retention-days: 7
