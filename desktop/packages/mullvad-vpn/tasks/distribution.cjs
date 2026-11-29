@@ -25,9 +25,10 @@ function getOptionValue(option) {
 
 function newConfig() {
   return {
-    appId: 'net.mullvad.vpn',
-    copyright: 'Mullvad VPN AB',
-    productName: 'Mullvad VPN',
+    appId: 'net.burrow.vpn',
+    // Burrow is a fork of the Mullvad VPN app; upstream copyright is kept.
+    copyright: 'Mullvad VPN AB and Burrow contributors',
+    productName: 'Burrow VPN',
     publish: null,
     asar: true,
     compression: noCompression ? 'store' : 'normal',
@@ -43,7 +44,7 @@ function newConfig() {
     },
 
     extraMetadata: {
-      name: 'mullvad-vpn',
+      name: 'burrow-vpn',
       version: productVersion(),
     },
 
@@ -87,7 +88,7 @@ function newConfig() {
       },
       x64ArchFiles:
         'Contents/Resources/app.asar.unpacked/node_modules/nseventforwarder/dist/*/index.node',
-      artifactName: 'MullvadVPN-${version}.${ext}',
+      artifactName: 'BurrowVPN-${version}.${ext}',
       category: 'public.app-category.tools',
       icon: distAssets('icon-macos.icns'),
       notarize: shouldNotarize,
@@ -126,7 +127,7 @@ function newConfig() {
 
     win: {
       target: [],
-      artifactName: 'MullvadVPN-${version}_${arch}.${ext}',
+      artifactName: 'BurrowVPN-${version}_${arch}.${ext}',
       extraResources: [
         { from: distAssets(path.join('${env.DIST_SUBDIR}', 'mullvad.exe')), to: '.' },
         {
@@ -169,9 +170,9 @@ function newConfig() {
         },
       ],
       executableName: 'mullvad-vpn',
-      artifactName: 'MullvadVPN-${version}_${arch}.${ext}',
+      artifactName: 'BurrowVPN-${version}_${arch}.${ext}',
       category: 'Network',
-      icon: distAssets('icon.icns'),
+      icon: distAssets('linux/icons'),
       extraFiles: [{ from: distAssets('linux/mullvad-gui-launcher.sh'), to: '.' }],
       extraResources: [
         { from: distAssets(path.join(getLinuxTargetSubdir(), 'mullvad-problem-report')), to: '.' },
@@ -183,6 +184,8 @@ function newConfig() {
     deb: {
       fpm: [
         '--no-depends',
+        '--conflicts',
+        'mullvad-vpn',
         '--version',
         getLinuxVersion(),
         '--before-install',
@@ -227,7 +230,10 @@ function newConfig() {
         // Written by writeRpmChangelog. The entry fpm generates on its own carries the build date
         '--rpm-changelog',
         rpmChangelogPath(),
-        '--directories=/opt/Mullvad VPN/',
+        '--directories=/opt/Burrow VPN/',
+        // Ships the same daemon binaries and service as the official app.
+        '--conflicts',
+        'mullvad-vpn',
         '--before-install',
         distAssets('linux/before-install.sh'),
         '--before-remove',
@@ -451,17 +457,17 @@ async function packMac() {
     // for both architectures have already been built by build.sh.
     await builder.build({
       targets: builder.Platform.MAC.createTarget(),
-      config: prepareMacConfig('x64', 'MullvadVPN-${version}_x86_64.${ext}'),
+      config: prepareMacConfig('x64', 'BurrowVPN-${version}_x86_64.${ext}'),
     });
     await builder.build({
       targets: builder.Platform.MAC.createTarget(),
-      config: prepareMacConfig('arm64', 'MullvadVPN-${version}_arm64.${ext}'),
+      config: prepareMacConfig('arm64', 'BurrowVPN-${version}_arm64.${ext}'),
     });
   }
 
   return builder.build({
     targets: builder.Platform.MAC.createTarget(),
-    config: prepareMacConfig(getMacArch(), 'MullvadVPN-${version}.${ext}'),
+    config: prepareMacConfig(getMacArch(), 'BurrowVPN-${version}.${ext}'),
   });
 }
 

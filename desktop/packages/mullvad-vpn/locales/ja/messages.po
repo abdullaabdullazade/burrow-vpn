@@ -600,8 +600,8 @@ msgstr "これらの方式はパフォーマンスを向上させるものでは
 
 #. First paragraph of description text in anti-censorship view
 msgctxt "anti-censorship-view"
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When \"Automatic\" is selected, the app will attempt all methods until one works."
-msgstr "これらの方式は、Mullvadへの接続がブロックされている状況で役立つ可能性があります。「自動」を選択すると、アプリは有効な方法が見つかるまですべての方式を試します。"
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When \"Automatic\" is selected, the app will attempt all methods until one works."
+msgstr "これらの方式は、Burrowへの接続がブロックされている状況で役立つ可能性があります。「自動」を選択すると、アプリは有効な方法が見つかるまですべての方式を試します。"
 
 msgctxt "api-access-methods-view"
 msgid "Add method"
@@ -681,8 +681,8 @@ msgid "Local SOCKS5 server"
 msgstr "ローカルSOCKS5サーバー"
 
 msgctxt "api-access-methods-view"
-msgid "Manage and add custom methods to access the Mullvad API."
-msgstr "Mullvad APIへのカスタムのアクセス方法を管理・追加します。"
+msgid "Manage and add custom methods to access the Burrow API."
+msgstr "Burrow APIへのカスタムのアクセス方法を管理・追加します。"
 
 msgctxt "api-access-methods-view"
 msgid "On some networks, where various types of censorship are being used, the API servers might not be directly reachable."
@@ -741,16 +741,16 @@ msgstr "%(name)sの方法ではAPIにアクセスできませんでした。"
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "The app communicates with a Mullvad API server via %(domainFronting)s."
-msgstr "アプリは%(domainFronting)sを経由してMullvad APIサーバーと通信します。"
+msgid "The app communicates with a Burrow API server via %(domainFronting)s."
+msgstr "アプリは%(domainFronting)sを経由してBurrow APIサーバーと通信します。"
 
 msgctxt "api-access-methods-view"
 msgid "The app needs the remote server details, where your local SOCKS5 server will forward your traffic."
 msgstr "アプリにリモートサーバーの詳細が必要です。これはローカルSOCKS5サーバーがトラフィックを転送する宛先です。"
 
 msgctxt "api-access-methods-view"
-msgid "The app needs to communicate with a Mullvad API server to log you in, fetch server lists, and other critical operations."
-msgstr "アプリはユーザーのログイン、サーバーリストの取得、およびその他の重要な操作を行うためにMullvad APIサーバーと通信する必要があります。"
+msgid "The app needs to communicate with a Burrow API server to log you in, fetch server lists, and other critical operations."
+msgstr "アプリはユーザーのログイン、サーバーリストの取得、およびその他の重要な操作を行うためにBurrow APIサーバーと通信する必要があります。"
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -767,8 +767,8 @@ msgid "The TCP port where your local SOCKS5 server is listening."
 msgstr "ローカルSOCKS5サーバーがリッスンしているTCPポートです。"
 
 msgctxt "api-access-methods-view"
-msgid "This can be useful if the API is censored but Mullvad’s bridge servers are not."
-msgstr "これは、APIが検閲されていてもMullvadのブリッジサーバーが検閲されていない場合に便利な場合があります。"
+msgid "This can be useful if the API is censored but Burrow’s bridge servers are not."
+msgstr "これは、APIが検閲されていてもBurrowのブリッジサーバーが検閲されていない場合に便利な場合があります。"
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -793,24 +793,24 @@ msgid "Transport protocol"
 msgstr "転送プロトコル"
 
 msgctxt "api-access-methods-view"
-msgid "With the “Direct” method, the app communicates with a Mullvad API server directly without any intermediate proxies."
-msgstr "「ダイレクト」方法の場合、アプリは中間プロキシを使わずにMullvad APIサーバーと直接通信します。"
+msgid "With the “Direct” method, the app communicates with a Burrow API server directly without any intermediate proxies."
+msgstr "「ダイレクト」方法の場合、アプリは中間プロキシを使わずにBurrow APIサーバーと直接通信します。"
 
 msgctxt "api-access-methods-view"
-msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Mullvad API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
-msgstr "[暗号化DNSプロキシ] 方式を使用すると、アプリはプロキシアドレスを通じてMullvad APIと通信します。これはDNS over HTTPS (DoH) サーバーからアドレスを取得し、APIサーバーへのアクセスに利用することで行われます。"
+msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Burrow API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
+msgstr "[暗号化DNSプロキシ] 方式を使用すると、アプリはプロキシアドレスを通じてBurrow APIと通信します。これはDNS over HTTPS (DoH) サーバーからアドレスを取得し、APIサーバーへのアクセスに利用することで行われます。"
 
 msgctxt "api-access-methods-view"
-msgid "With the “Mullvad bridges” method, the app communicates with a Mullvad API server via a Mullvad bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
-msgstr "「Mullvadブリッジ」方法の場合、アプリはMullvadブリッジサーバーを経由してMullvad APIサーバーと通信します。この通信では、Shadowsocksによって難読化されたトラフィックが送信されます。"
+msgid "With the “Burrow bridges” method, the app communicates with a Burrow API server via a Burrow bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
+msgstr "「Burrowブリッジ」方法の場合、アプリはBurrowブリッジサーバーを経由してBurrow APIサーバーと通信します。この通信では、Shadowsocksによって難読化されたトラフィックが送信されます。"
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "With the %(domainFronting)s access method, the app reaches the Mullvad API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
-msgstr "「%(domainFronting)s」アクセス方式では、アプリはCDNを経由してMullvad APIにアクセスします。これにより、通信が他の大量のインターネットトラフィックに紛れるため、検閲が難しくなります。"
+msgid "With the %(domainFronting)s access method, the app reaches the Burrow API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
+msgstr "「%(domainFronting)s」アクセス方式では、アプリはCDNを経由してBurrow APIにアクセスします。これにより、通信が他の大量のインターネットトラフィックに紛れるため、検閲が難しくなります。"
 
 #. Title of the app info view.
 msgctxt "app-info-view"
@@ -1332,8 +1332,8 @@ msgid "The device will be removed from the list and logged out."
 msgstr "リストからデバイスが削除され、ログアウトされます。"
 
 msgctxt "device-management"
-msgid "This is the name assigned to the device. Each device logged in on a Mullvad account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
-msgstr "これはデバイスに割り当てられる名前です。Mullvadアカウントにログインするデバイスごとに一意の名前が付けられるため、アプリまたはウェブサイトでデバイスを管理する際にデバイスを区別しやすくなります。"
+msgid "This is the name assigned to the device. Each device logged in on a Burrow account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
+msgstr "これはデバイスに割り当てられる名前です。Burrowアカウントにログインするデバイスごとに一意の名前が付けられるため、アプリまたはウェブサイトでデバイスを管理する際にデバイスを区別しやすくなります。"
 
 msgctxt "device-management"
 msgid "Time left: %(timeLeft)s"
@@ -1357,8 +1357,8 @@ msgid "View and manage all your logged in devices. You can have up to 5 devices 
 msgstr "ログイン中のすべてのデバイスを表示・管理します。1つのアカウントで最大5台のデバイスを同時に利用できます。各デバイスは識別しやすくするため、ログイン時に名前が付けられます。"
 
 msgctxt "device-management"
-msgid "You can have up to 5 devices logged in on one Mullvad account."
-msgstr "1つのMullvadアカウントで最大5台のデバイスにログインできます。"
+msgid "You can have up to 5 devices logged in on one Burrow account."
+msgstr "1つのBurrowアカウントで最大5台のデバイスにログインできます。"
 
 msgctxt "device-management"
 msgid "You can now continue logging in on this device."
@@ -1385,8 +1385,8 @@ msgid "All providers"
 msgstr "すべてのプロバイダ"
 
 msgctxt "filter-view"
-msgid "Mullvad owned only"
-msgstr "Mullvad 所有サーバーのみ"
+msgid "Burrow owned only"
+msgstr "Burrow 所有サーバーのみ"
 
 msgctxt "filter-view"
 msgid "Owned"
@@ -1609,8 +1609,8 @@ msgstr "検証に失敗しました"
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
-msgid "Connecting to Mullvad system service..."
-msgstr "Mullvad システムサービスに接続中..."
+msgid "Connecting to Burrow system service..."
+msgstr "Burrow システムサービスに接続中..."
 
 #. Button label for opening dialog with troubleshooting details.
 msgctxt "launch-view"
@@ -1634,8 +1634,8 @@ msgstr "これらの手順で解決できない場合は、問題の報告を送
 
 #. Message in launch view when the background process permissions have been revoked.
 msgctxt "launch-view"
-msgid "Permission for the Mullvad VPN service has been revoked. Please go to System Settings and allow Mullvad VPN under the “Allow in the Background” setting."
-msgstr "Mullvad VPNサービスの許可が無効化されました。システム設定に移動して、「バックグラウンドでの実行を許可」設定でMullvad VPNを許可してください。"
+msgid "Permission for the Burrow VPN service has been revoked. Please go to System Settings and allow Burrow VPN under the “Allow in the Background” setting."
+msgstr "Burrow VPNサービスの許可が無効化されました。システム設定に移動して、「バックグラウンドでの実行を許可」設定でBurrow VPNを許可してください。"
 
 #. List item in troubleshooting modal advising user to reinstall the app.
 msgctxt "launch-view"
@@ -1644,13 +1644,13 @@ msgstr "アプリを再インストールする"
 
 #. List item in troubleshooting modal advising user to restart background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process"
-msgstr "Mullvadのバックグラウンドプロセスを再起動する"
+msgid "Restarting the Burrow background process"
+msgstr "Burrowのバックグラウンドプロセスを再起動する"
 
 #. List item in troubleshooting modal instructing user how to restart the background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process by clicking \"Back\", then \"Try again\""
-msgstr "[戻る] と [再試行] を続けてクリックし、Mullvadのバックグラウンドプロセスを再起動する"
+msgid "Restarting the Burrow background process by clicking \"Back\", then \"Try again\""
+msgstr "[戻る] と [再試行] を続けてクリックし、Burrowのバックグラウンドプロセスを再起動する"
 
 #. List item in troubleshooting modal advising user to restart their computer.
 msgctxt "launch-view"
@@ -1669,8 +1669,8 @@ msgstr "起動中...."
 
 #. Message in troubleshooting modal when the background process failed to start.
 msgctxt "launch-view"
-msgid "The Mullvad background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
-msgstr "Mullvadのバックグラウンドプロセスを起動できませんでした。バックグラウンドプロセスはセキュリティ、キルスイッチ、およびVPNトンネルを管理しています。以下をお試しください。"
+msgid "The Burrow background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
+msgstr "Burrowのバックグラウンドプロセスを起動できませんでした。バックグラウンドプロセスはセキュリティ、キルスイッチ、およびVPNトンネルを管理しています。以下をお試しください。"
 
 #. Button label for trying to restart the daemon again.
 msgctxt "launch-view"
@@ -1679,8 +1679,8 @@ msgstr "再試行"
 
 #. Message in launch view when the mullvad service cannot be contacted.
 msgctxt "launch-view"
-msgid "Unable to contact the Mullvad system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
-msgstr "Mullvadシステムサービスと通信できません。接続が安全でない可能性があります。トラブルシューティングするか、[詳細] ボタンをクリックして問題の報告を送信してください。"
+msgid "Unable to contact the Burrow system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
+msgstr "Burrowシステムサービスと通信できません。接続が安全でない可能性があります。トラブルシューティングするか、[詳細] ボタンをクリックして問題の報告を送信してください。"
 
 #. This is used for appending information about a location.
 #. E.g. "Gothenburg (Entry)" if Gothenburg has been selected as the entrypoint.
@@ -2384,8 +2384,8 @@ msgid "Please try again or send a problem report."
 msgstr "再試行するか、問題の報告を送信してください。"
 
 msgctxt "split-tunneling-view"
-msgid "Restart Mullvad Service"
-msgstr "Mullvadサービスを再起動"
+msgid "Restart Burrow Service"
+msgstr "Burrowサービスを再起動"
 
 #. Information about split tunneling being unavailable due to
 #. missing support in the user's operating system.
@@ -2396,8 +2396,8 @@ msgid "To use %(splitTunneling)s, please change to a Linux kernel version that s
 msgstr "%(splitTunneling)sを使用するには、cgroup v1をサポートしているLinuxカーネルバージョンに変更してください。"
 
 msgctxt "split-tunneling-view"
-msgid "To use split tunneling please enable “Full disk access” for “Mullvad VPN” in the macOS system settings."
-msgstr "スプリットトンネリングを使用するには、macOSのシステム設定で「Mullvad VPN」の「フルディスクアクセス」を有効にしてください。"
+msgid "To use split tunneling please enable “Full disk access” for “Burrow VPN” in the macOS system settings."
+msgstr "スプリットトンネリングを使用するには、macOSのシステム設定で「Burrow VPN」の「フルディスクアクセス」を有効にしてください。"
 
 #. Error message showed in a dialog when an application fails to launch.
 msgctxt "split-tunneling-view"
@@ -2531,8 +2531,8 @@ msgid "Disable split tunneling"
 msgstr "スプリットトンネリングを無効化"
 
 msgctxt "troubleshoot"
-msgid "Enable “Full Disk Access” for “Mullvad VPN” in the macOS system settings."
-msgstr "macOS のシステム設定で、\"Mullvad VPN\" の \"フルディスクアクセス\" を有効化してください。"
+msgid "Enable “Full Disk Access” for “Burrow VPN” in the macOS system settings."
+msgstr "macOS のシステム設定で、\"Burrow VPN\" の \"フルディスクアクセス\" を有効化してください。"
 
 msgctxt "troubleshoot"
 msgid "Failed to enable split tunneling. This is because the app is missing system permissions. What you can do:"
@@ -2555,8 +2555,8 @@ msgid "Open system settings"
 msgstr "システム設定を開く"
 
 msgctxt "troubleshoot"
-msgid "This error can happen when something other than Mullvad is actively updating the DNS."
-msgstr "このエラーは、Mullvad以外の何かがDNSを積極的に更新している場合に起こることがあります。"
+msgid "This error can happen when something other than Burrow is actively updating the DNS."
+msgstr "このエラーは、Burrow以外の何かがDNSを積極的に更新している場合に起こることがあります。"
 
 msgctxt "troubleshoot"
 msgid "This might be caused by an outdated kernel."
@@ -2696,8 +2696,8 @@ msgid "Anti-censorship"
 msgstr "検閲回避"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "注意: この設定を有効にすると、インターネットにアクセスするために常にMullvad VPNへの接続が必要になります。"
+msgid "Attention: enabling this will always require a Burrow VPN connection in order to reach the internet."
+msgstr "注意: この設定を有効にすると、インターネットにアクセスするために常にBurrow VPNへの接続が必要になります。"
 
 msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
@@ -2811,8 +2811,8 @@ msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill
 msgstr "キルスイッチとロックダウンモードの違いは、キルスイッチではトンネルの自動再接続やソフトウェアのクラッシュなどが発生した場合に漏洩を防止できることです。"
 
 msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "キルスイッチとロックダウンモードの違いは、キルスイッチではトンネルの自動再接続やソフトウェアのクラッシュなどが発生した場合に漏洩を防止できるのに対し、ロックダウンモードが有効な場合はMullvad VPNサーバーに接続しなければインターネットにアクセスできないことです。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
+msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "キルスイッチとロックダウンモードの違いは、キルスイッチではトンネルの自動再接続やソフトウェアのクラッシュなどが発生した場合に漏洩を防止できるのに対し、ロックダウンモードが有効な場合はBurrow VPNサーバーに接続しなければインターネットにアクセスできないことです。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
 
 msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
@@ -2863,8 +2863,8 @@ msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN 
 msgstr "この機能が有効である場合、VPNトンネルにIPv6とIPv4を併用してインターネットサービスと通信できます。"
 
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "ロックダウンモードが有効な場合はMullvad VPNサーバーに接続しなければインターネットにアクセスできません。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
+msgid "With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "ロックダウンモードが有効な場合はBurrow VPNサーバーに接続しなければインターネットにアクセスできません。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -3068,8 +3068,8 @@ msgstr "ご利用のアカウントに %s が追加されました。"
 msgid "(%d)"
 msgstr "(%d)"
 
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. 下の [VPN設定に移動] ボタンをクリックし、[Mullvad VPN] 名の横にある歯車をクリックします。"
+msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Burrow VPN\" name."
+msgstr "1. 下の [VPN設定に移動] ボタンをクリックし、[Burrow VPN] 名の横にある歯車をクリックします。"
 
 msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
 msgstr "2. 自動接続を有効にするには、[Always-on VPN] の横のトグルボタンをクリックします。"
@@ -3257,8 +3257,8 @@ msgstr "このボックスにチェックを入れることで、アカウント
 msgid "Can’t connect?"
 msgstr "接続できませんか？"
 
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Androidデバイス上で、Mullvad VPNアプリのタイトルとアイコンを変更します。この変更は、Mullvad VPNに関連する通知のアイコンには適用されません。"
+msgid "Change the title and icon of the Burrow VPN app on your Android device. This will not change the icon for any Burrow VPN related notifications."
+msgstr "Androidデバイス上で、Burrow VPNアプリのタイトルとアイコンを変更します。この変更は、Burrow VPNに関連する通知のアイコンには適用されません。"
 
 msgid "Change to “When needed”"
 msgstr "「必要時」に変更"
@@ -3287,8 +3287,8 @@ msgstr "サポートに問い合わせる"
 msgid "Continue"
 msgstr "続行"
 
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Mullvadアカウント番号をクリップボードにコピーしました"
+msgid "Copied Burrow account number to clipboard"
+msgstr "Burrowアカウント番号をクリップボードにコピーしました"
 
 msgid "Copied logs to clipboard"
 msgstr "ログをクリップボードにコピーしました"
@@ -3551,8 +3551,8 @@ msgstr "移行された設定"
 msgid "More actions"
 msgstr "その他の操作"
 
-msgid "Mullvad services unavailable"
-msgstr "Mullvadサービスを使用できません"
+msgid "Burrow services unavailable"
+msgstr "Burrowサービスを使用できません"
 
 msgid "Multihop entry set to “Automatic”"
 msgstr "マルチホップの入口は「自動」に設定されました"
@@ -3845,11 +3845,11 @@ msgstr "このアプリでは、ローカルのマルチキャストおよびブ
 msgid "The app is blocking internet, please disconnect first"
 msgstr "アプリがインターネットをブロックしています。先に切断してください"
 
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "アプリがMullvad APIに接続できず、アカウントを作成できませんでした。"
+msgid "The app was unable to create an account due to not being able to reach the Burrow API."
+msgstr "アプリがBurrow APIに接続できず、アカウントを作成できませんでした。"
 
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "アプリがMullvad APIに接続できず、ログインできませんでした。"
+msgid "The app was unable to login due to not being able to reach the Burrow API."
+msgstr "アプリがBurrow APIに接続できず、ログインできませんでした。"
 
 msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
 msgstr "アプリは、選択したロケーションに接続できない場合にのみ、マルチホップ接続を行います。これは、選択したロケーションのサーバーが有効にした機能に対応していない場合に発生することがあります。その場合、アプリはそれらの機能に対応するサーバーを経由し、選択したロケーションに通信を自動的にルーティングします。"
@@ -3863,8 +3863,8 @@ msgstr "マルチホップモード「常に有効」において、入口サー
 msgid "The selected %s port is not supported, please change it under"
 msgstr "選択した%sポートには対応していません。"
 
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "これらの方式は、Mullvadへの接続がブロックされている状況で役立つ可能性があります。「自動」を選択すると、アプリは有効な方法が見つかるまですべての方式を試します。"
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When “Automatic” is selected, the app will attempt all methods until one works."
+msgstr "これらの方式は、Burrowへの接続がブロックされている状況で役立つ可能性があります。「自動」を選択すると、アプリは有効な方法が見つかるまですべての方式を試します。"
 
 msgid "This address has already been entered."
 msgstr "このアドレスは入力済みです。"
@@ -3905,8 +3905,8 @@ msgstr "入口サーバーを手動で変更する手間を省くため、マル
 msgid "To create a custom list press the \"+\""
 msgstr "カスタムリストを作成するには [+] を押してください"
 
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Mullvad VPNアカウントを削除するには、以下にアカウント番号を入力してください。"
+msgid "To delete your Burrow VPN account, please enter your account number below."
+msgstr "Burrow VPNアカウントを削除するには、以下にアカウント番号を入力してください。"
 
 msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
 msgstr "現在の設定を選択した場所で正常に機能させ、接続のブロックを防ぐため、アプリが別の入口サーバーを経由して自動的にマルチホップを行う場合があります。\\nこの場合、%1$sマークが表示されます。"
@@ -3917,8 +3917,8 @@ msgstr "VPNの切り替え"
 msgid "Too many attempts, please try again later"
 msgstr "試行回数が多すぎます。後でもう一度お試しください"
 
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "MullvadのDNS設定に干渉する可能性があるため、%sでプライベートDNSをオフにしてください。"
+msgid "Turn off Private DNS in %s as it might interfere with Burrow’s DNS settings."
+msgstr "BurrowのDNS設定に干渉する可能性があるため、%sでプライベートDNSをオフにしてください。"
 
 msgid "UDP"
 msgstr "UDP"
@@ -3938,11 +3938,11 @@ msgstr "APIに接続できません"
 msgid "Unable to reach API, %s"
 msgstr "APIに接続できません。%s"
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "トンネル接続を開始できません。Mullvad VPNを使用する前にAlways-on VPNを無効にしてください。"
+msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Burrow VPN."
+msgstr "トンネル接続を開始できません。Burrow VPNを使用する前にAlways-on VPNを無効にしてください。"
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "トンネル接続を開始できません。Mullvad VPNを使用する前に<b>%s</b>のAlways-on VPNを無効にしてください。"
+msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Burrow VPN."
+msgstr "トンネル接続を開始できません。Burrow VPNを使用する前に<b>%s</b>のAlways-on VPNを無効にしてください。"
 
 msgid "Unable to verify account number, please contact support"
 msgstr "アカウント番号を確認できません。サポートまでお問い合わせください"
@@ -4049,8 +4049,8 @@ msgstr "WireGuardポート"
 msgid "Yes, log out device"
 msgstr "はい。デバイスをログアウトします"
 
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "Mullvad VPNアカウントを削除しようとしています。"
+msgid "You are about to delete your Burrow VPN account."
+msgstr "Burrow VPNアカウントを削除しようとしています。"
 
 msgid "You can add more time via the account view or website to continue using the VPN."
 msgstr "アカウント画面かウェブサイトから時間を追加することで、VPNを引き続き使用できます。"

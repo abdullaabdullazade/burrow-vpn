@@ -2,7 +2,7 @@
 set -eu
 
 chmod u+s "/usr/bin/mullvad-exclude"
-ln -sf /opt/Mullvad\ VPN/resources/mullvad-problem-report /usr/bin/mullvad-problem-report
+ln -sf /opt/Burrow\ VPN/resources/mullvad-problem-report /usr/bin/mullvad-problem-report
 
 systemctl enable "/usr/lib/systemd/system/mullvad-daemon.service"
 systemctl start mullvad-daemon.service || echo "Failed to start mullvad-daemon.service"

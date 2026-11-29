@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import styled from 'styled-components';
 
-import { urls } from '../../../../shared/constants';
+import { selfHosted, urls } from '../../../../shared/constants';
 import { messages } from '../../../../shared/gettext';
 import { useAppContext } from '../../../context';
 import { Button, Text } from '../../../lib/components';
@@ -73,16 +73,20 @@ export function AccountView() {
             </FlexColumn>
 
             <FlexColumn gap="medium">
-              <Button
-                color="success"
-                disabled={isOffline}
-                onClick={buyMore}
-                aria-description={messages.pgettext('accessibility', 'Opens externally')}>
-                <Button.Text>{messages.gettext('Buy more credit')}</Button.Text>
-                <Button.Icon icon="external" />
-              </Button>
+              {!selfHosted.hidePurchase && (
+                <>
+                  <Button
+                    color="success"
+                    disabled={isOffline}
+                    onClick={buyMore}
+                    aria-description={messages.pgettext('accessibility', 'Opens externally')}>
+                    <Button.Text>{messages.gettext('Buy more credit')}</Button.Text>
+                    <Button.Icon icon="external" />
+                  </Button>
 
-              <RedeemVoucherButton />
+                  <RedeemVoucherButton />
+                </>
+              )}
 
               <Button color="destructive" onClick={doLogout}>
                 <Button.Text>

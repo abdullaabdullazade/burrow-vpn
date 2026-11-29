@@ -1347,7 +1347,7 @@ function convertFromApiAccessMethodSettings(
     ensureExists(accessMethods.getDirect(), "no 'Direct' access method was found"),
   ) as AccessMethodSetting<DirectMethod>;
   const bridges = convertFromApiAccessMethodSetting(
-    ensureExists(accessMethods.getMullvadBridges(), "no 'Mullvad Bridges' access method was found"),
+    ensureExists(accessMethods.getMullvadBridges(), "no 'Burrow Bridges' access method was found"),
   ) as AccessMethodSetting<BridgesMethod>;
   const encryptedDnsProxy = convertFromApiAccessMethodSetting(
     ensureExists(

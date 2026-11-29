@@ -3,7 +3,8 @@ export const strings = {
   splitTunneling: 'Split tunneling',
   daita: 'DAITA',
   daitaFull: 'Defence against AI-guided Traffic Analysis',
-  supportEmail: 'support@mullvadvpn.net',
+  // Burrow has no support mailbox; point people at the issue tracker.
+  supportEmail: 'github.com/abdullaabdullazade/burrow/issues',
   lwo: 'LWO',
   quic: 'QUIC',
   domainFronting: 'Domain fronting',

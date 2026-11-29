@@ -39,7 +39,7 @@ function LockdownModeSwitch({ children, ...props }: LockdownModeSwitchProp) {
             // TRANSLATORS: Warning message shown in dialog when enabling lockdown mode.
             messages.pgettext(
               'vpn-settings-view',
-              'Warning: this will block the internet if you aren’t connected through the Mullvad app.',
+              'Warning: this will block the internet if you aren’t connected through the Burrow app.',
             )
           }
         </StatusDialog.Text>

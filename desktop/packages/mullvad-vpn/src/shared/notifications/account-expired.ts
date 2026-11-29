@@ -1,5 +1,5 @@
 import { hasExpired } from '../account-expiry';
-import { urls } from '../constants';
+import { selfHosted, urls } from '../constants';
 import { TunnelState } from '../daemon-rpc-types';
 import { messages } from '../gettext';
 import {
@@ -31,14 +31,16 @@ export class AccountExpiredNotificationProvider implements SystemNotificationPro
       category: SystemNotificationCategory.expiry,
       severity: SystemNotificationSeverityType.high,
       presentOnce: { value: true, name: this.constructor.name },
-      action: {
-        type: 'navigate-external',
-        link: {
-          text: messages.pgettext('notifications', 'Buy more'),
-          to: urls.purchase,
-          withAuth: true,
-        },
-      },
+      action: selfHosted.hidePurchase
+        ? undefined
+        : {
+            type: 'navigate-external',
+            link: {
+              text: messages.pgettext('notifications', 'Buy more'),
+              to: urls.purchase,
+              withAuth: true,
+            },
+          },
     };
   }
 }

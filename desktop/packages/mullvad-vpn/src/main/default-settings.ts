@@ -91,7 +91,7 @@ export function getDefaultApiAccessMethods(): ApiAccessMethodSettings {
     },
     mullvadBridges: {
       id: '',
-      name: 'Mullvad Bridges',
+      name: 'Burrow Bridges',
       enabled: false,
       type: 'bridges',
     },

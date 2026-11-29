@@ -77,7 +77,7 @@ export function ApiAccessView() {
                 <AppNavigationHeader.Info.Dialog.Text>
                   {messages.pgettext(
                     'api-access-methods-view',
-                    'The app needs to communicate with a Mullvad API server to log you in, fetch server lists, and other critical operations.',
+                    'The app needs to communicate with a Burrow API server to log you in, fetch server lists, and other critical operations.',
                   )}
                 </AppNavigationHeader.Info.Dialog.Text>
                 <AppNavigationHeader.Info.Dialog.Text>
@@ -103,7 +103,7 @@ export function ApiAccessView() {
                 <HeaderSubTitle>
                   {messages.pgettext(
                     'api-access-methods-view',
-                    'Manage and add custom methods to access the Mullvad API.',
+                    'Manage and add custom methods to access the Burrow API.',
                   )}
                 </HeaderSubTitle>
               </SettingsHeader>
@@ -267,7 +267,7 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {messages.pgettext(
                   'api-access-methods-view',
-                  'With the “Direct” method, the app communicates with a Mullvad API server directly without any intermediate proxies.',
+                  'With the “Direct” method, the app communicates with a Burrow API server directly without any intermediate proxies.',
                 )}
               </Info.Dialog.Text>
               <Info.Dialog.Text>
@@ -286,13 +286,13 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {messages.pgettext(
                   'api-access-methods-view',
-                  'With the “Mullvad bridges” method, the app communicates with a Mullvad API server via a Mullvad bridge server. It does this by sending the traffic obfuscated by Shadowsocks.',
+                  'With the “Burrow bridges” method, the app communicates with a Burrow API server via a Burrow bridge server. It does this by sending the traffic obfuscated by Shadowsocks.',
                 )}
               </Info.Dialog.Text>
               <Info.Dialog.Text>
                 {messages.pgettext(
                   'api-access-methods-view',
-                  'This can be useful if the API is censored but Mullvad’s bridge servers are not.',
+                  'This can be useful if the API is censored but Burrow’s bridge servers are not.',
                 )}
               </Info.Dialog.Text>
             </Info.Dialog>
@@ -306,7 +306,7 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {messages.pgettext(
                   'api-access-methods-view',
-                  'With the “Encrypted DNS proxy” method, the app will communicate with our Mullvad API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers.',
+                  'With the “Encrypted DNS proxy” method, the app will communicate with our Burrow API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers.',
                 )}
               </Info.Dialog.Text>
               <Info.Dialog.Text>
@@ -325,12 +325,12 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {sprintf(
                   // TRANSLATORS: Part of a description of the 'Domain fronting' API access method
-                  // TRANSLATORS: which the app uses to reach Mullvad's API servers
+                  // TRANSLATORS: which the app uses to reach Burrow's API servers
                   // TRANSLATORS: Available placeholders:
                   // TRANSLATORS: %(domainFronting)s - Will be replaced with: 'Domain fronting'
                   messages.pgettext(
                     'api-access-methods-view',
-                    'The app communicates with a Mullvad API server via %(domainFronting)s.',
+                    'The app communicates with a Burrow API server via %(domainFronting)s.',
                   ),
                   {
                     domainFronting: strings.domainFronting,
@@ -340,12 +340,12 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {sprintf(
                   // TRANSLATORS: Part of a description of the 'Domain fronting' API access method
-                  // TRANSLATORS: which the app uses to reach Mullvad's API servers
+                  // TRANSLATORS: which the app uses to reach Burrow's API servers
                   // TRANSLATORS: Available placeholders:
                   // TRANSLATORS: %(domainFronting)s - Will be replaced with: 'Domain fronting'
                   messages.pgettext(
                     'api-access-methods-view',
-                    'With the %(domainFronting)s access method, the app reaches the Mullvad API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor.',
+                    'With the %(domainFronting)s access method, the app reaches the Burrow API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor.',
                   ),
                   {
                     domainFronting: strings.domainFronting,
@@ -355,7 +355,7 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {
                   // TRANSLATORS: Part of a description of the 'Domain fronting' API access method
-                  // TRANSLATORS: which the app uses to reach Mullvad's API servers
+                  // TRANSLATORS: which the app uses to reach Burrow's API servers
                   messages.pgettext(
                     'api-access-methods-view',
                     'This can be useful when direct access and other methods are blocked by censorship.',
@@ -365,7 +365,7 @@ function ApiAccessMethod(props: ApiAccessMethodProps) {
               <Info.Dialog.Text>
                 {
                   // TRANSLATORS: Part of a description of the 'Domain fronting' API access method
-                  // TRANSLATORS: which the app uses to reach Mullvad's API servers
+                  // TRANSLATORS: which the app uses to reach Burrow's API servers
                   messages.pgettext(
                     'api-access-methods-view',
                     'The CDN used is Datapacket’s CDN77. The CDN can only observe the proxied TLS traffic, not the contents.',

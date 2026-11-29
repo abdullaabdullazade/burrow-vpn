@@ -606,8 +606,8 @@ msgstr "Bu yöntemlerin performansı iyileştirmediğini ve sistem kullanımı v
 
 #. First paragraph of description text in anti-censorship view
 msgctxt "anti-censorship-view"
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When \"Automatic\" is selected, the app will attempt all methods until one works."
-msgstr "Bu yöntemler, Mullvad erişiminin engellendiği durumlarda faydalı olabilir. \"Otomatik\" seçeneği ayarlandığında uygulama yöntemlerden biri çalışana dek tüm yöntemleri dener."
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When \"Automatic\" is selected, the app will attempt all methods until one works."
+msgstr "Bu yöntemler, Burrow erişiminin engellendiği durumlarda faydalı olabilir. \"Otomatik\" seçeneği ayarlandığında uygulama yöntemlerden biri çalışana dek tüm yöntemleri dener."
 
 msgctxt "api-access-methods-view"
 msgid "Add method"
@@ -687,8 +687,8 @@ msgid "Local SOCKS5 server"
 msgstr "Yerel SOCKS5 sunucusu"
 
 msgctxt "api-access-methods-view"
-msgid "Manage and add custom methods to access the Mullvad API."
-msgstr "Mullvad API'sine erişim için özel yöntemler ekleyip yönetin."
+msgid "Manage and add custom methods to access the Burrow API."
+msgstr "Burrow API'sine erişim için özel yöntemler ekleyip yönetin."
 
 msgctxt "api-access-methods-view"
 msgid "On some networks, where various types of censorship are being used, the API servers might not be directly reachable."
@@ -747,16 +747,16 @@ msgstr "%(name)s yöntemiyle API'ye erişilemedi."
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "The app communicates with a Mullvad API server via %(domainFronting)s."
-msgstr "Uygulama %(domainFronting)s üzerinden Mullvad API sunucusu ile iletişim kuruyor."
+msgid "The app communicates with a Burrow API server via %(domainFronting)s."
+msgstr "Uygulama %(domainFronting)s üzerinden Burrow API sunucusu ile iletişim kuruyor."
 
 msgctxt "api-access-methods-view"
 msgid "The app needs the remote server details, where your local SOCKS5 server will forward your traffic."
 msgstr "Uygulama için yerel SOCKS5 sunucunuzun trafiğinizi yönlendireceği uzak sunucu ayrıntıları gerekir."
 
 msgctxt "api-access-methods-view"
-msgid "The app needs to communicate with a Mullvad API server to log you in, fetch server lists, and other critical operations."
-msgstr "Uygulamanın oturumunuzu açmak, sunucu listelerini almak ve diğer kritik işlemleri yapmak için bir Mullvad API sunucusuyla iletişim kurması gerekir."
+msgid "The app needs to communicate with a Burrow API server to log you in, fetch server lists, and other critical operations."
+msgstr "Uygulamanın oturumunuzu açmak, sunucu listelerini almak ve diğer kritik işlemleri yapmak için bir Burrow API sunucusuyla iletişim kurması gerekir."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -773,8 +773,8 @@ msgid "The TCP port where your local SOCKS5 server is listening."
 msgstr "Yerel SOCKS5 sunucunuz TCP portu noktasını dinliyor."
 
 msgctxt "api-access-methods-view"
-msgid "This can be useful if the API is censored but Mullvad’s bridge servers are not."
-msgstr "Bu, API'nin sansürlendiği ancak Mullvad'ın köprü sunucularının sansürlenmediği durumlarda kullanışlı olabilir."
+msgid "This can be useful if the API is censored but Burrow’s bridge servers are not."
+msgstr "Bu, API'nin sansürlendiği ancak Burrow'ın köprü sunucularının sansürlenmediği durumlarda kullanışlı olabilir."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -799,24 +799,24 @@ msgid "Transport protocol"
 msgstr "Taşıma protokolü"
 
 msgctxt "api-access-methods-view"
-msgid "With the “Direct” method, the app communicates with a Mullvad API server directly without any intermediate proxies."
-msgstr "“Direkt” yöntemiyle uygulama herhangi bir ara proxy olmadan Mullvad API sunucusuyla doğrudan iletişim kurar."
+msgid "With the “Direct” method, the app communicates with a Burrow API server directly without any intermediate proxies."
+msgstr "“Direkt” yöntemiyle uygulama herhangi bir ara proxy olmadan Burrow API sunucusuyla doğrudan iletişim kurar."
 
 msgctxt "api-access-methods-view"
-msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Mullvad API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
-msgstr "\"Şifreli DNS proxy'si\" yönteminde, uygulama bir proxy adresi üzerinden Mullvad API ile iletişim kurar. Bunun için bir DNS over HTTPS (DoH) sunucusundan bir adres alır ve bu adresi kullanarak API sunucularımıza bağlanır."
+msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Burrow API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
+msgstr "\"Şifreli DNS proxy'si\" yönteminde, uygulama bir proxy adresi üzerinden Burrow API ile iletişim kurar. Bunun için bir DNS over HTTPS (DoH) sunucusundan bir adres alır ve bu adresi kullanarak API sunucularımıza bağlanır."
 
 msgctxt "api-access-methods-view"
-msgid "With the “Mullvad bridges” method, the app communicates with a Mullvad API server via a Mullvad bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
-msgstr "Uygulama, \"Mullvad köprüleri\" yöntemiyle Mullvad köprü sunucusu üzerinden Mullvad API sunucusuyla Shadowsocks tarafından gizlenen trafiği göndererek iletişim kurar."
+msgid "With the “Burrow bridges” method, the app communicates with a Burrow API server via a Burrow bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
+msgstr "Uygulama, \"Burrow köprüleri\" yöntemiyle Burrow köprü sunucusu üzerinden Burrow API sunucusuyla Shadowsocks tarafından gizlenen trafiği göndererek iletişim kurar."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "With the %(domainFronting)s access method, the app reaches the Mullvad API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
-msgstr "Uygulama, %(domainFronting)s erişim yöntemi sayesinde bir CDN üzerinden Mullvad API’sine ulaşır. Uygulama trafiği bu sırada yoğun internet trafiğine karıştığından trafiğin sansürlenmesi zorlaşır."
+msgid "With the %(domainFronting)s access method, the app reaches the Burrow API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
+msgstr "Uygulama, %(domainFronting)s erişim yöntemi sayesinde bir CDN üzerinden Burrow API’sine ulaşır. Uygulama trafiği bu sırada yoğun internet trafiğine karıştığından trafiğin sansürlenmesi zorlaşır."
 
 #. Title of the app info view.
 msgctxt "app-info-view"
@@ -1338,8 +1338,8 @@ msgid "The device will be removed from the list and logged out."
 msgstr "Cihaz listeden kaldırılacak ve oturum kapatılacak."
 
 msgctxt "device-management"
-msgid "This is the name assigned to the device. Each device logged in on a Mullvad account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
-msgstr "Bu, cihaza atanan addır. Mullvad hesabında oturum açan her cihaza, uygulamadaki veya web sitesindeki cihazlarınızı yönetirken tanımlamanıza yardımcı olacak benzersiz bir ad verilir."
+msgid "This is the name assigned to the device. Each device logged in on a Burrow account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
+msgstr "Bu, cihaza atanan addır. Burrow hesabında oturum açan her cihaza, uygulamadaki veya web sitesindeki cihazlarınızı yönetirken tanımlamanıza yardımcı olacak benzersiz bir ad verilir."
 
 msgctxt "device-management"
 msgid "Time left: %(timeLeft)s"
@@ -1363,8 +1363,8 @@ msgid "View and manage all your logged in devices. You can have up to 5 devices 
 msgstr "Oturum açtığınız tüm cihazları görüntüleyin ve yönetin. Bir hesapta aynı anda en fazla 5 cihaz bulunabilir. Kolayca ayırt edebilmeniz için her cihaza giriş sırasında bir ad atanır."
 
 msgctxt "device-management"
-msgid "You can have up to 5 devices logged in on one Mullvad account."
-msgstr "Bir Mullvad hesabı ile en fazla 5 cihazda oturum açabilirsiniz."
+msgid "You can have up to 5 devices logged in on one Burrow account."
+msgstr "Bir Burrow hesabı ile en fazla 5 cihazda oturum açabilirsiniz."
 
 msgctxt "device-management"
 msgid "You can now continue logging in on this device."
@@ -1391,8 +1391,8 @@ msgid "All providers"
 msgstr "Tüm hizmet sağlayıcılar"
 
 msgctxt "filter-view"
-msgid "Mullvad owned only"
-msgstr "Sadece Mullvad'a ait olanlar"
+msgid "Burrow owned only"
+msgstr "Sadece Burrow'a ait olanlar"
 
 msgctxt "filter-view"
 msgid "Owned"
@@ -1615,8 +1615,8 @@ msgstr "DOĞRULAMA BAŞARISIZ"
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
-msgid "Connecting to Mullvad system service..."
-msgstr "Mullvad sistem hizmetlerine bağlanılıyor..."
+msgid "Connecting to Burrow system service..."
+msgstr "Burrow sistem hizmetlerine bağlanılıyor..."
 
 #. Button label for opening dialog with troubleshooting details.
 msgctxt "launch-view"
@@ -1640,8 +1640,8 @@ msgstr "Bu adımlar işe yaramazsa lütfen bir hata raporu gönderin."
 
 #. Message in launch view when the background process permissions have been revoked.
 msgctxt "launch-view"
-msgid "Permission for the Mullvad VPN service has been revoked. Please go to System Settings and allow Mullvad VPN under the “Allow in the Background” setting."
-msgstr "Mullvad VPN hizmetinin izni iptal edildi. Lütfen Sistem Ayarları'na giderek \"Arka Planda İzin Ver\" seçeneğinden Mullvad VPN'e izin verin."
+msgid "Permission for the Burrow VPN service has been revoked. Please go to System Settings and allow Burrow VPN under the “Allow in the Background” setting."
+msgstr "Burrow VPN hizmetinin izni iptal edildi. Lütfen Sistem Ayarları'na giderek \"Arka Planda İzin Ver\" seçeneğinden Burrow VPN'e izin verin."
 
 #. List item in troubleshooting modal advising user to reinstall the app.
 msgctxt "launch-view"
@@ -1650,13 +1650,13 @@ msgstr "Uygulamayı yeniden yükleyin"
 
 #. List item in troubleshooting modal advising user to restart background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process"
-msgstr "Mullvad arka plan işlemini yeniden başlatın"
+msgid "Restarting the Burrow background process"
+msgstr "Burrow arka plan işlemini yeniden başlatın"
 
 #. List item in troubleshooting modal instructing user how to restart the background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process by clicking \"Back\", then \"Try again\""
-msgstr "“Geri”ye ve ardından “Yeniden dene”ye tıklayarak Mullvad arka plan işlemini yeniden başlatın"
+msgid "Restarting the Burrow background process by clicking \"Back\", then \"Try again\""
+msgstr "“Geri”ye ve ardından “Yeniden dene”ye tıklayarak Burrow arka plan işlemini yeniden başlatın"
 
 #. List item in troubleshooting modal advising user to restart their computer.
 msgctxt "launch-view"
@@ -1675,8 +1675,8 @@ msgstr "Başlatılıyor..."
 
 #. Message in troubleshooting modal when the background process failed to start.
 msgctxt "launch-view"
-msgid "The Mullvad background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
-msgstr "Mullvad arka plan işlemi başlatılamadı. Arka plan işlemi; güvenlik, kill switch ve VPN tüneli gibi işlevlerden sorumludur. Lütfen aşağıdakileri deneyin:"
+msgid "The Burrow background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
+msgstr "Burrow arka plan işlemi başlatılamadı. Arka plan işlemi; güvenlik, kill switch ve VPN tüneli gibi işlevlerden sorumludur. Lütfen aşağıdakileri deneyin:"
 
 #. Button label for trying to restart the daemon again.
 msgctxt "launch-view"
@@ -1685,8 +1685,8 @@ msgstr "Tekrar deneyin"
 
 #. Message in launch view when the mullvad service cannot be contacted.
 msgctxt "launch-view"
-msgid "Unable to contact the Mullvad system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
-msgstr "Mullvad sistem hizmetiyle bağlantı kurulamıyor, bağlantınız güvenli olmayabilir. Lütfen \"Daha fazla bilgi\" düğmesine tıklayarak sorunu gidermeyi deneyin veya bir hata raporu gönderin."
+msgid "Unable to contact the Burrow system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
+msgstr "Burrow sistem hizmetiyle bağlantı kurulamıyor, bağlantınız güvenli olmayabilir. Lütfen \"Daha fazla bilgi\" düğmesine tıklayarak sorunu gidermeyi deneyin veya bir hata raporu gönderin."
 
 #. This is used for appending information about a location.
 #. E.g. "Gothenburg (Entry)" if Gothenburg has been selected as the entrypoint.
@@ -2390,8 +2390,8 @@ msgid "Please try again or send a problem report."
 msgstr "Lütfen tekrar deneyin veya bir hata raporu gönderin."
 
 msgctxt "split-tunneling-view"
-msgid "Restart Mullvad Service"
-msgstr "Mullvad Hizmetini Yeniden Başlat"
+msgid "Restart Burrow Service"
+msgstr "Burrow Hizmetini Yeniden Başlat"
 
 #. Information about split tunneling being unavailable due to
 #. missing support in the user's operating system.
@@ -2402,8 +2402,8 @@ msgid "To use %(splitTunneling)s, please change to a Linux kernel version that s
 msgstr "%(splitTunneling)s özelliğini kullanmak için lütfen cgroup v1'i destekleyen bir Linux çekirdek sürümüne geçin."
 
 msgctxt "split-tunneling-view"
-msgid "To use split tunneling please enable “Full disk access” for “Mullvad VPN” in the macOS system settings."
-msgstr "Bölünmüş tünellemeyi kullanmak için lütfen macOS sistem ayarlarında \"Mullvad VPN\" için \"Tam disk erişimi\"ni etkinleştirin."
+msgid "To use split tunneling please enable “Full disk access” for “Burrow VPN” in the macOS system settings."
+msgstr "Bölünmüş tünellemeyi kullanmak için lütfen macOS sistem ayarlarında \"Burrow VPN\" için \"Tam disk erişimi\"ni etkinleştirin."
 
 #. Error message showed in a dialog when an application fails to launch.
 msgctxt "split-tunneling-view"
@@ -2537,8 +2537,8 @@ msgid "Disable split tunneling"
 msgstr "Bölünmüş tünellemeyi devre dışı bırak"
 
 msgctxt "troubleshoot"
-msgid "Enable “Full Disk Access” for “Mullvad VPN” in the macOS system settings."
-msgstr "MacOS sistem ayarlarında \"Mullvad VPN\" için \"Tam Disk Erişimi\"ni etkinleştirin."
+msgid "Enable “Full Disk Access” for “Burrow VPN” in the macOS system settings."
+msgstr "MacOS sistem ayarlarında \"Burrow VPN\" için \"Tam Disk Erişimi\"ni etkinleştirin."
 
 msgctxt "troubleshoot"
 msgid "Failed to enable split tunneling. This is because the app is missing system permissions. What you can do:"
@@ -2561,8 +2561,8 @@ msgid "Open system settings"
 msgstr "Sistem ayarlarını aç"
 
 msgctxt "troubleshoot"
-msgid "This error can happen when something other than Mullvad is actively updating the DNS."
-msgstr "Bu hata, Mullvad dışındaki bir yazılımın DNS'yi aktif olarak güncellemesi sırasında ortaya çıkabilir."
+msgid "This error can happen when something other than Burrow is actively updating the DNS."
+msgstr "Bu hata, Burrow dışındaki bir yazılımın DNS'yi aktif olarak güncellemesi sırasında ortaya çıkabilir."
 
 msgctxt "troubleshoot"
 msgid "This might be caused by an outdated kernel."
@@ -2702,8 +2702,8 @@ msgid "Anti-censorship"
 msgstr "Sansürü önleme"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "Dikkat: Bu seçeneğin etkinleştirilmesi, internete erişim için her zaman bir Mullvad VPN bağlantısı gerektirir."
+msgid "Attention: enabling this will always require a Burrow VPN connection in order to reach the internet."
+msgstr "Dikkat: Bu seçeneğin etkinleştirilmesi, internete erişim için her zaman bir Burrow VPN bağlantısı gerektirir."
 
 msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
@@ -2817,8 +2817,8 @@ msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill
 msgstr "Kill Switch ve Kilitleme Modu arasındaki fark, Kill Switch'in otomatik olarak tünel bağlantısının yeniden kurulması, yazılım çökmeleri ve benzer sorunlar sırasında herhangi bir sızıntının olmasını engellemesidir."
 
 msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Kill Switch ve Kilitleme Modu arasındaki fark, Kill Switch'in otomatik olarak tünel bağlantısının yeniden kurulması, yazılım çökmeleri ve benzer sorunlar sırasında herhangi bir sızıntının olmasını engellemesidir. Kilitleme Modu etkinken, internete erişmek için bir Mullvad VPN sunucusuna bağlı olmanız gerekir. Uygulamanın bağlantısını manuel olarak kesmek veya uygulamadan çıkmak bağlantınızı engeller."
+msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "Kill Switch ve Kilitleme Modu arasındaki fark, Kill Switch'in otomatik olarak tünel bağlantısının yeniden kurulması, yazılım çökmeleri ve benzer sorunlar sırasında herhangi bir sızıntının olmasını engellemesidir. Kilitleme Modu etkinken, internete erişmek için bir Burrow VPN sunucusuna bağlı olmanız gerekir. Uygulamanın bağlantısını manuel olarak kesmek veya uygulamadan çıkmak bağlantınızı engeller."
 
 msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
@@ -2869,8 +2869,8 @@ msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN 
 msgstr "Bu özellik etkinleştirildiğinde IPv6, internet hizmetleriyle iletişim kurmak için VPN tünelinde IPv4 ile birlikte kullanılabilir."
 
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Kilitleme Modu etkinken, internete erişebilmek için bir Mullvad VPN sunucusuna bağlı olmanız gerekir. Uygulamanın bağlantısını manuel olarak kesmek veya uygulamadan çıkmak bağlantınızı engeller."
+msgid "With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "Kilitleme Modu etkinken, internete erişebilmek için bir Burrow VPN sunucusuna bağlı olmanız gerekir. Uygulamanın bağlantısını manuel olarak kesmek veya uygulamadan çıkmak bağlantınızı engeller."
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -3074,8 +3074,8 @@ msgstr "%s, hesabınıza eklendi."
 msgid "(%d)"
 msgstr "(%d)"
 
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. Aşağıdaki \"VPN ayarlarına git\" düğmesine tıkladıktan sonra \"Mullvad VPN\" adının yanındaki dişli çarka tıklayın."
+msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Burrow VPN\" name."
+msgstr "1. Aşağıdaki \"VPN ayarlarına git\" düğmesine tıkladıktan sonra \"Burrow VPN\" adının yanındaki dişli çarka tıklayın."
 
 msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
 msgstr "2. Otomatik bağlantıyı etkinleştirmek için \"VPN her zaman açık\" seçeneğinin yanındaki düğmeye tıklayın."
@@ -3263,8 +3263,8 @@ msgstr "Bu kutuyu işaretleyerek hesabımı silmeyle ilgili riskleri kabul ediyo
 msgid "Can’t connect?"
 msgstr "Bağlanamıyor musunuz?"
 
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Android cihazınızdaki Mullvad VPN uygulamasının başlığını ve simgesini değiştirin. Bu işlem, Mullvad VPN ile ilgili bildirimlerin simgesini değiştirmeyecektir."
+msgid "Change the title and icon of the Burrow VPN app on your Android device. This will not change the icon for any Burrow VPN related notifications."
+msgstr "Android cihazınızdaki Burrow VPN uygulamasının başlığını ve simgesini değiştirin. Bu işlem, Burrow VPN ile ilgili bildirimlerin simgesini değiştirmeyecektir."
 
 msgid "Change to “When needed”"
 msgstr "“Gerektiğinde” olarak değiştir"
@@ -3293,8 +3293,8 @@ msgstr "Destek ekibiyle iletişime geçin"
 msgid "Continue"
 msgstr "İleri"
 
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Mullvad hesap numarası panoya kopyalandı"
+msgid "Copied Burrow account number to clipboard"
+msgstr "Burrow hesap numarası panoya kopyalandı"
 
 msgid "Copied logs to clipboard"
 msgstr "Günlükler panoya kopyalandı"
@@ -3557,8 +3557,8 @@ msgstr "Taşınan ayarlar"
 msgid "More actions"
 msgstr "Diğer işlemler"
 
-msgid "Mullvad services unavailable"
-msgstr "Mullvad hizmetleri kullanılamıyor"
+msgid "Burrow services unavailable"
+msgstr "Burrow hizmetleri kullanılamıyor"
 
 msgid "Multihop entry set to “Automatic”"
 msgstr "Çoklu geçiş girişi \"Otomatik\" olarak ayarlandı"
@@ -3851,11 +3851,11 @@ msgstr "Bu uygulama, yerel çok noktaya yayın ve yayın ağ trafiğinin yanı s
 msgid "The app is blocking internet, please disconnect first"
 msgstr "Uygulama internet bağlantısını engelliyor. Lütfen önce bağlantıyı kesin"
 
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "Uygulama, Mullvad API'ye erişemediği için hesap oluşturulamadı."
+msgid "The app was unable to create an account due to not being able to reach the Burrow API."
+msgstr "Uygulama, Burrow API'ye erişemediği için hesap oluşturulamadı."
 
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "Uygulama, Mullvad API'ye erişemediği için giriş yapılamıyor."
+msgid "The app was unable to login due to not being able to reach the Burrow API."
+msgstr "Uygulama, Burrow API'ye erişemediği için giriş yapılamıyor."
 
 msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
 msgstr "Uygulama yalnızca seçtiğiniz konuma bağlanamadığında çoklu geçiş yapar. Bu durum, o konumdaki sunucu etkinleştirdiğiniz özellikleri desteklemiyorsa ortaya çıkabilir. Böyle bir durumda uygulama, trafiğinizi önce bu özellikleri destekleyen bir sunucu üzerinden, ardından seçtiğiniz konuma otomatik olarak yönlendirir."
@@ -3869,8 +3869,8 @@ msgstr "Çoklu geçişteki \"Her zaman\" modu artık giriş sunucusu seçimi iç
 msgid "The selected %s port is not supported, please change it under"
 msgstr "Seçilen %s portu desteklenmiyor, lütfen portu değiştirin:"
 
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "Bu yöntemler, Mullvad erişiminin engellendiği durumlarda faydalı olabilir. \"Otomatik\" seçeneği ayarlandığında uygulama yöntemlerden biri çalışana kadar tüm yöntemleri dener."
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When “Automatic” is selected, the app will attempt all methods until one works."
+msgstr "Bu yöntemler, Burrow erişiminin engellendiği durumlarda faydalı olabilir. \"Otomatik\" seçeneği ayarlandığında uygulama yöntemlerden biri çalışana kadar tüm yöntemleri dener."
 
 msgid "This address has already been entered."
 msgstr "Bu adres zaten girilmiş."
@@ -3911,8 +3911,8 @@ msgstr "Giriş sunucusunu manuel olarak değiştirmek zorunda kalmamak için ço
 msgid "To create a custom list press the \"+\""
 msgstr "Özel bir liste oluşturmak için “+” simgesine dokunun"
 
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Mullvad VPN hesabınızı silmek için lütfen aşağıya hesap numaranızı girin."
+msgid "To delete your Burrow VPN account, please enter your account number below."
+msgstr "Burrow VPN hesabınızı silmek için lütfen aşağıya hesap numaranızı girin."
 
 msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
 msgstr "Mevcut ayarlarınızın seçtiğiniz konumla uyumlu çalışmasını sağlamak ve bağlantınızın engellenmesini önlemek için uygulama, farklı bir giriş sunucusu üzerinden otomatik olarak çoklu geçiş yapabilir.\\nBu durum %1$s simgesiyle gösterilir."
@@ -3923,8 +3923,8 @@ msgstr "VPN'i aç/kapat"
 msgid "Too many attempts, please try again later"
 msgstr "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin."
 
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "Mullvad’ın DNS ayarlarıyla çakışabileceği için Özel DNS’i %s bölümünden kapatın."
+msgid "Turn off Private DNS in %s as it might interfere with Burrow’s DNS settings."
+msgstr "Burrow’ın DNS ayarlarıyla çakışabileceği için Özel DNS’i %s bölümünden kapatın."
 
 msgid "UDP"
 msgstr "UDP"
@@ -3944,11 +3944,11 @@ msgstr "API'ye erişilemiyor"
 msgid "Unable to reach API, %s"
 msgstr "API'ye erişilemiyor, %s"
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "Tünel bağlantısı başlatılamıyor. Mullvad VPN'i kullanmadan önce lütfen \"Her zaman açık VPN\"i devre dışı bırakın."
+msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Burrow VPN."
+msgstr "Tünel bağlantısı başlatılamıyor. Burrow VPN'i kullanmadan önce lütfen \"Her zaman açık VPN\"i devre dışı bırakın."
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "Tünel bağlantısı başlatılamıyor. Mullvad VPN'i kullanmadan önce lütfen Her zaman açık VPN'i <b>%s</b> için devre dışı bırakın."
+msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Burrow VPN."
+msgstr "Tünel bağlantısı başlatılamıyor. Burrow VPN'i kullanmadan önce lütfen Her zaman açık VPN'i <b>%s</b> için devre dışı bırakın."
 
 msgid "Unable to verify account number, please contact support"
 msgstr "Hesap numaranız doğrulanamıyor, lütfen destek ekibiyle iletişime geçin"
@@ -4055,8 +4055,8 @@ msgstr "WireGuard portu"
 msgid "Yes, log out device"
 msgstr "Evet, cihazdan çıkış yap"
 
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "Mullvad VPN hesabınızı silmek üzeresiniz."
+msgid "You are about to delete your Burrow VPN account."
+msgstr "Burrow VPN hesabınızı silmek üzeresiniz."
 
 msgid "You can add more time via the account view or website to continue using the VPN."
 msgstr "VPN kullanmaya devam etmek için hesap görünümünden ya da web sitesinden daha fazla süre ekleyebilirsiniz."

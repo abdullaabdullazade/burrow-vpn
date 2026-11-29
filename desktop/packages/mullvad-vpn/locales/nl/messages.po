@@ -606,8 +606,8 @@ msgstr "Houd er rekening mee dat deze methoden niet de prestaties verbeteren en 
 
 #. First paragraph of description text in anti-censorship view
 msgctxt "anti-censorship-view"
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When \"Automatic\" is selected, the app will attempt all methods until one works."
-msgstr "Deze methoden kunnen nuttig zijn in situaties waarin de toegang tot Mullvad is geblokkeerd. Als \"Automatisch\" is geselecteerd, zal de app alle methoden proberen totdat er een werkt."
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When \"Automatic\" is selected, the app will attempt all methods until one works."
+msgstr "Deze methoden kunnen nuttig zijn in situaties waarin de toegang tot Burrow is geblokkeerd. Als \"Automatisch\" is geselecteerd, zal de app alle methoden proberen totdat er een werkt."
 
 msgctxt "api-access-methods-view"
 msgid "Add method"
@@ -687,8 +687,8 @@ msgid "Local SOCKS5 server"
 msgstr "Lokale SOCKS5-server"
 
 msgctxt "api-access-methods-view"
-msgid "Manage and add custom methods to access the Mullvad API."
-msgstr "Beheer en voeg aangepaste methoden toe om toegang te krijgen tot de Mullvad-API."
+msgid "Manage and add custom methods to access the Burrow API."
+msgstr "Beheer en voeg aangepaste methoden toe om toegang te krijgen tot de Burrow-API."
 
 msgctxt "api-access-methods-view"
 msgid "On some networks, where various types of censorship are being used, the API servers might not be directly reachable."
@@ -747,16 +747,16 @@ msgstr "De API kan niet worden bereikt met de methode %(name)s."
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "The app communicates with a Mullvad API server via %(domainFronting)s."
-msgstr "De app communiceert via %(domainFronting)s met een Mullvad API-server."
+msgid "The app communicates with a Burrow API server via %(domainFronting)s."
+msgstr "De app communiceert via %(domainFronting)s met een Burrow API-server."
 
 msgctxt "api-access-methods-view"
 msgid "The app needs the remote server details, where your local SOCKS5 server will forward your traffic."
 msgstr "De app heeft de gegevens van de externe server nodig, waar uw lokale SOCKS5-server uw verkeer naartoe stuurt."
 
 msgctxt "api-access-methods-view"
-msgid "The app needs to communicate with a Mullvad API server to log you in, fetch server lists, and other critical operations."
-msgstr "De app moet communiceren met een Mullvad-API-server om u aan te melden, serverlijsten op te halen en andere belangrijke handelingen uit te voeren."
+msgid "The app needs to communicate with a Burrow API server to log you in, fetch server lists, and other critical operations."
+msgstr "De app moet communiceren met een Burrow-API-server om u aan te melden, serverlijsten op te halen en andere belangrijke handelingen uit te voeren."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -773,8 +773,8 @@ msgid "The TCP port where your local SOCKS5 server is listening."
 msgstr "De TCP-poort waarop uw lokale SOCKS5-server luistert."
 
 msgctxt "api-access-methods-view"
-msgid "This can be useful if the API is censored but Mullvad’s bridge servers are not."
-msgstr "Dit kan nuttig zijn als de API gecensureerd is, maar de bridgeservers van Mullvad niet."
+msgid "This can be useful if the API is censored but Burrow’s bridge servers are not."
+msgstr "Dit kan nuttig zijn als de API gecensureerd is, maar de bridgeservers van Burrow niet."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
@@ -799,24 +799,24 @@ msgid "Transport protocol"
 msgstr "Transportprotocol"
 
 msgctxt "api-access-methods-view"
-msgid "With the “Direct” method, the app communicates with a Mullvad API server directly without any intermediate proxies."
-msgstr "Met de \"Rechtstreekse\" methode communiceert de app rechtstreeks met een Mullvad-API-server zonder tussenliggende proxy's."
+msgid "With the “Direct” method, the app communicates with a Burrow API server directly without any intermediate proxies."
+msgstr "Met de \"Rechtstreekse\" methode communiceert de app rechtstreeks met een Burrow-API-server zonder tussenliggende proxy's."
 
 msgctxt "api-access-methods-view"
-msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Mullvad API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
-msgstr "Met de methode \"Versleutelde DNS-proxy\" communiceert de app met onze Mullvad-API via een proxyadres. De app doet dit door een adres op te halen van een DoH-server (DNS over HTTPS) en dat te gebruiken om onze API-servers te bereiken."
+msgid "With the “Encrypted DNS proxy” method, the app will communicate with our Burrow API through a proxy address. It does this by retrieving an address from a DNS over HTTPS (DoH) server and then using that to reach our API servers."
+msgstr "Met de methode \"Versleutelde DNS-proxy\" communiceert de app met onze Burrow-API via een proxyadres. De app doet dit door een adres op te halen van een DoH-server (DNS over HTTPS) en dat te gebruiken om onze API-servers te bereiken."
 
 msgctxt "api-access-methods-view"
-msgid "With the “Mullvad bridges” method, the app communicates with a Mullvad API server via a Mullvad bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
-msgstr "Met de \"Mullvad-bridges\"-methode communiceert de app met een Mullvad-API-server via een Mullvad-bridgeserver. Dit wordt gedaan door het verzonden verkeer door Shadowsocks te versleutelen."
+msgid "With the “Burrow bridges” method, the app communicates with a Burrow API server via a Burrow bridge server. It does this by sending the traffic obfuscated by Shadowsocks."
+msgstr "Met de \"Burrow-bridges\"-methode communiceert de app met een Burrow-API-server via een Burrow-bridgeserver. Dit wordt gedaan door het verzonden verkeer door Shadowsocks te versleutelen."
 
 #. Part of a description of the 'Domain fronting' API access method
 #. which the app uses to reach Mullvad's API servers
 #. Available placeholders:
 #. %(domainFronting)s - Will be replaced with: 'Domain fronting'
 msgctxt "api-access-methods-view"
-msgid "With the %(domainFronting)s access method, the app reaches the Mullvad API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
-msgstr "Met de %(domainFronting)s-toegangsmethode krijgt de app toegang tot de Mullvad-API via een CDN, waarbij het verkeer wordt vermengd met veel ander internetverkeer, waardoor het moeilijker te censureren is."
+msgid "With the %(domainFronting)s access method, the app reaches the Burrow API via a CDN, mixing the traffic with a lot of other internet traffic, making it more difficult to censor."
+msgstr "Met de %(domainFronting)s-toegangsmethode krijgt de app toegang tot de Burrow-API via een CDN, waarbij het verkeer wordt vermengd met veel ander internetverkeer, waardoor het moeilijker te censureren is."
 
 #. Title of the app info view.
 msgctxt "app-info-view"
@@ -1338,8 +1338,8 @@ msgid "The device will be removed from the list and logged out."
 msgstr "Het apparaat wordt verwijderd uit de lijst en afgemeld."
 
 msgctxt "device-management"
-msgid "This is the name assigned to the device. Each device logged in on a Mullvad account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
-msgstr "Dit is de naam die aan het apparaat is toegewezen. Elk apparaat dat is aangemeld op een Mullvad-account, krijgt een unieke naam waarmee u het kunt identificeren wanneer u uw apparaten beheert in de app of op de website."
+msgid "This is the name assigned to the device. Each device logged in on a Burrow account gets a unique name that helps you identify it when you manage your devices in the app or on the website."
+msgstr "Dit is de naam die aan het apparaat is toegewezen. Elk apparaat dat is aangemeld op een Burrow-account, krijgt een unieke naam waarmee u het kunt identificeren wanneer u uw apparaten beheert in de app of op de website."
 
 msgctxt "device-management"
 msgid "Time left: %(timeLeft)s"
@@ -1363,8 +1363,8 @@ msgid "View and manage all your logged in devices. You can have up to 5 devices 
 msgstr "Bekijk en beheer al uw aangemelde apparaten. Eén account kan maximaal 5 apparaten tegelijkertijd bevatten. Elk apparaat krijgt bij aanmelding een naam, zodat u ze eenvoudig uit elkaar kunt houden."
 
 msgctxt "device-management"
-msgid "You can have up to 5 devices logged in on one Mullvad account."
-msgstr "U kunt maximaal 5 apparaten aangemeld hebben op één Mullvad-account."
+msgid "You can have up to 5 devices logged in on one Burrow account."
+msgstr "U kunt maximaal 5 apparaten aangemeld hebben op één Burrow-account."
 
 msgctxt "device-management"
 msgid "You can now continue logging in on this device."
@@ -1391,7 +1391,7 @@ msgid "All providers"
 msgstr "Alle aanbieders"
 
 msgctxt "filter-view"
-msgid "Mullvad owned only"
+msgid "Burrow owned only"
 msgstr "Alleen in eigendom van Multivad"
 
 msgctxt "filter-view"
@@ -1615,8 +1615,8 @@ msgstr "VERIFICATIE MISLUKT"
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
-msgid "Connecting to Mullvad system service..."
-msgstr "Verbinden met Mullvad-systeemdienst..."
+msgid "Connecting to Burrow system service..."
+msgstr "Verbinden met Burrow-systeemdienst..."
 
 #. Button label for opening dialog with troubleshooting details.
 msgctxt "launch-view"
@@ -1640,8 +1640,8 @@ msgstr "Als deze stappen niet werken, stuur dan een probleemrapport."
 
 #. Message in launch view when the background process permissions have been revoked.
 msgctxt "launch-view"
-msgid "Permission for the Mullvad VPN service has been revoked. Please go to System Settings and allow Mullvad VPN under the “Allow in the Background” setting."
-msgstr "De toestemming voor de Mullvad VPN-service is ingetrokken. Ga naar Systeeminstellingen en sta Mullvad VPN toe onder de instelling \"Sta toe op de achtergrond\"."
+msgid "Permission for the Burrow VPN service has been revoked. Please go to System Settings and allow Burrow VPN under the “Allow in the Background” setting."
+msgstr "De toestemming voor de Burrow VPN-service is ingetrokken. Ga naar Systeeminstellingen en sta Burrow VPN toe onder de instelling \"Sta toe op de achtergrond\"."
 
 #. List item in troubleshooting modal advising user to reinstall the app.
 msgctxt "launch-view"
@@ -1650,13 +1650,13 @@ msgstr "App opnieuw installeren"
 
 #. List item in troubleshooting modal advising user to restart background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process"
-msgstr "Achtergrondproces van Mullvad opnieuw starten"
+msgid "Restarting the Burrow background process"
+msgstr "Achtergrondproces van Burrow opnieuw starten"
 
 #. List item in troubleshooting modal instructing user how to restart the background process.
 msgctxt "launch-view"
-msgid "Restarting the Mullvad background process by clicking \"Back\", then \"Try again\""
-msgstr "Achtergrondproces van Mullvad opnieuw starten door te klikken op \"Terug\" en vervolgens op \"Opnieuw proberen\""
+msgid "Restarting the Burrow background process by clicking \"Back\", then \"Try again\""
+msgstr "Achtergrondproces van Burrow opnieuw starten door te klikken op \"Terug\" en vervolgens op \"Opnieuw proberen\""
 
 #. List item in troubleshooting modal advising user to restart their computer.
 msgctxt "launch-view"
@@ -1675,8 +1675,8 @@ msgstr "Bezig met opstarten...."
 
 #. Message in troubleshooting modal when the background process failed to start.
 msgctxt "launch-view"
-msgid "The Mullvad background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
-msgstr "Kan het achtergrondproces van Mullvad niet starten. Het achtergrondproces is verantwoordelijk voor de beveiliging, de killswitch en de VPN-tunnel. Probeer het volgende:"
+msgid "The Burrow background process failed to start. The background process is responsible for the security, kill switch, and the VPN tunnel. Please try:"
+msgstr "Kan het achtergrondproces van Burrow niet starten. Het achtergrondproces is verantwoordelijk voor de beveiliging, de killswitch en de VPN-tunnel. Probeer het volgende:"
 
 #. Button label for trying to restart the daemon again.
 msgctxt "launch-view"
@@ -1685,8 +1685,8 @@ msgstr "Opnieuw proberen"
 
 #. Message in launch view when the mullvad service cannot be contacted.
 msgctxt "launch-view"
-msgid "Unable to contact the Mullvad system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
-msgstr "Kan geen contact maken met de systeemservice van Mullvad, mogelijk is uw verbinding niet beveiligd. Los het probleem op of meld het door te klikken op de knop Meer informatie."
+msgid "Unable to contact the Burrow system service, your connection might be unsecure. Please troubleshoot or send a problem report by clicking the \"Learn more\" button."
+msgstr "Kan geen contact maken met de systeemservice van Burrow, mogelijk is uw verbinding niet beveiligd. Los het probleem op of meld het door te klikken op de knop Meer informatie."
 
 #. This is used for appending information about a location.
 #. E.g. "Gothenburg (Entry)" if Gothenburg has been selected as the entrypoint.
@@ -2390,8 +2390,8 @@ msgid "Please try again or send a problem report."
 msgstr "Probeer het opnieuw of stuur een probleemrapport."
 
 msgctxt "split-tunneling-view"
-msgid "Restart Mullvad Service"
-msgstr "Mullvad-service opnieuw starten"
+msgid "Restart Burrow Service"
+msgstr "Burrow-service opnieuw starten"
 
 #. Information about split tunneling being unavailable due to
 #. missing support in the user's operating system.
@@ -2402,8 +2402,8 @@ msgid "To use %(splitTunneling)s, please change to a Linux kernel version that s
 msgstr "Als u %(splitTunneling)s wilt gebruiken, moet u overschakelen naar een versie van de Linux-kernel die cgroup v1 ondersteunt."
 
 msgctxt "split-tunneling-view"
-msgid "To use split tunneling please enable “Full disk access” for “Mullvad VPN” in the macOS system settings."
-msgstr "Om split tunneling te gebruiken, moet u \"Volledige schijftoegang\" inschakelen voor \"Mullvad VPN\" in de macOS-systeeminstellingen."
+msgid "To use split tunneling please enable “Full disk access” for “Burrow VPN” in the macOS system settings."
+msgstr "Om split tunneling te gebruiken, moet u \"Volledige schijftoegang\" inschakelen voor \"Burrow VPN\" in de macOS-systeeminstellingen."
 
 #. Error message showed in a dialog when an application fails to launch.
 msgctxt "split-tunneling-view"
@@ -2537,7 +2537,7 @@ msgid "Disable split tunneling"
 msgstr "Split tunneling uitschakelen"
 
 msgctxt "troubleshoot"
-msgid "Enable “Full Disk Access” for “Mullvad VPN” in the macOS system settings."
+msgid "Enable “Full Disk Access” for “Burrow VPN” in the macOS system settings."
 msgstr "Schakel \"Volledige schijftoegang\" in voor \"Mullad VPN\" in de systeeminstellingen van macOS"
 
 msgctxt "troubleshoot"
@@ -2561,8 +2561,8 @@ msgid "Open system settings"
 msgstr "Systeeminstellingen openen"
 
 msgctxt "troubleshoot"
-msgid "This error can happen when something other than Mullvad is actively updating the DNS."
-msgstr "Deze fout kan optreden als iets anders dan Mullvad actief de DNS bijwerkt."
+msgid "This error can happen when something other than Burrow is actively updating the DNS."
+msgstr "Deze fout kan optreden als iets anders dan Burrow actief de DNS bijwerkt."
 
 msgctxt "troubleshoot"
 msgid "This might be caused by an outdated kernel."
@@ -2702,8 +2702,8 @@ msgid "Anti-censorship"
 msgstr "Anti-censuur"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "Let op: dit inschakelen vereist altijd een Mullvad VPN-verbinding om het internet te bereiken."
+msgid "Attention: enabling this will always require a Burrow VPN connection in order to reach the internet."
+msgstr "Let op: dit inschakelen vereist altijd een Burrow VPN-verbinding om het internet te bereiken."
 
 msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
@@ -2817,8 +2817,8 @@ msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill
 msgstr "Het verschil tussen de Killswitch en de Lockdownmodus is dat de Killswitch voorkomt dat er lekken ontstaan tijdens automatische herverbindingen van tunnels, softwarecrashes en soortgelijke ongelukken."
 
 msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Het verschil tussen de Killswitch en de Lockdownmodus is dat de Killswitch voorkomt dat er lekken ontstaan tijdens automatische herverbindingen van tunnels, softwarecrashes en soortgelijke ongelukken. Met de Lockdownmodus ingeschakeld, moet u verbonden zijn met een Mullvad VPN-server om het internet te kunnen bereiken. Wanneer u handmatig de verbinding van de app verbreekt of de app afsluit, wordt uw verbinding geblokkeerd."
+msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "Het verschil tussen de Killswitch en de Lockdownmodus is dat de Killswitch voorkomt dat er lekken ontstaan tijdens automatische herverbindingen van tunnels, softwarecrashes en soortgelijke ongelukken. Met de Lockdownmodus ingeschakeld, moet u verbonden zijn met een Burrow VPN-server om het internet te kunnen bereiken. Wanneer u handmatig de verbinding van de app verbreekt of de app afsluit, wordt uw verbinding geblokkeerd."
 
 msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
@@ -2869,8 +2869,8 @@ msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN 
 msgstr "Als deze functie is ingeschakeld, kan IPv6 naast IPv4 worden gebruikt in de VPN-tunnel om te communiceren met internetdiensten."
 
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Met de Lockdownmodus ingeschakeld, moet u verbonden zijn met een Mullvad VPN-server om het internet te kunnen bereiken. Wanneer u handmatig de verbinding van de app verbreekt of de app afsluit, wordt uw verbinding geblokkeerd."
+msgid "With Lockdown Mode enabled, you must be connected to a Burrow VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
+msgstr "Met de Lockdownmodus ingeschakeld, moet u verbonden zijn met een Burrow VPN-server om het internet te kunnen bereiken. Wanneer u handmatig de verbinding van de app verbreekt of de app afsluit, wordt uw verbinding geblokkeerd."
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -3074,8 +3074,8 @@ msgstr "%s is toegevoegd aan uw account."
 msgid "(%d)"
 msgstr "(%d)"
 
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. Klik, nadat u op de knop \"Naar VPN-instellingen\" hebt geklikt, op het tandwiel naast de naam \"Mullvad VPN\"."
+msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Burrow VPN\" name."
+msgstr "1. Klik, nadat u op de knop \"Naar VPN-instellingen\" hebt geklikt, op het tandwiel naast de naam \"Burrow VPN\"."
 
 msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
 msgstr "2. Klik om Automatisch verbinden in te schakelen op de schakelaar naast \"Altijd-aan VPN\"."
@@ -3263,8 +3263,8 @@ msgstr "Door dit vakje aan te vinken ga ik akkoord met de risico's van het verwi
 msgid "Can’t connect?"
 msgstr "Krijgt u geen verbinding?"
 
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Wijzig de titel en het pictogram van de Mullvad VPN-app op uw Android-apparaat. Dit wijzigt het pictogram voor Mullvad VPN-gerelateerde meldingen niet."
+msgid "Change the title and icon of the Burrow VPN app on your Android device. This will not change the icon for any Burrow VPN related notifications."
+msgstr "Wijzig de titel en het pictogram van de Burrow VPN-app op uw Android-apparaat. Dit wijzigt het pictogram voor Burrow VPN-gerelateerde meldingen niet."
 
 msgid "Change to “When needed”"
 msgstr "Wijzigen naar \"Wanneer nodig\""
@@ -3293,8 +3293,8 @@ msgstr "Contact met ondersteuning"
 msgid "Continue"
 msgstr "Doorgaan"
 
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Mullvad-accountnummer gekopieerd naar klembord"
+msgid "Copied Burrow account number to clipboard"
+msgstr "Burrow-accountnummer gekopieerd naar klembord"
 
 msgid "Copied logs to clipboard"
 msgstr "Logs gekopieerd naar klembord"
@@ -3557,8 +3557,8 @@ msgstr "Gemigreerde instellingen"
 msgid "More actions"
 msgstr "Andere acties"
 
-msgid "Mullvad services unavailable"
-msgstr "Mullvad-diensten niet beschikbaar"
+msgid "Burrow services unavailable"
+msgstr "Burrow-diensten niet beschikbaar"
 
 msgid "Multihop entry set to “Automatic”"
 msgstr "Multihopingang ingesteld op \"Automatisch\""
@@ -3851,11 +3851,11 @@ msgstr "De app staat toe dat lokaal multicast- en broadcastnetwerkverkeer, evena
 msgid "The app is blocking internet, please disconnect first"
 msgstr "De app blokkeert internet. Verbreek eerst de verbinding"
 
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "Er kan geen account worden aangemaakt in de app omdat de Mullvad API niet bereikbaar is."
+msgid "The app was unable to create an account due to not being able to reach the Burrow API."
+msgstr "Er kan geen account worden aangemaakt in de app omdat de Burrow API niet bereikbaar is."
 
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "Aanmelden bij de app is niet mogelijk omdat de Mullvad API niet bereikbaar is."
+msgid "The app was unable to login due to not being able to reach the Burrow API."
+msgstr "Aanmelden bij de app is niet mogelijk omdat de Burrow API niet bereikbaar is."
 
 msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
 msgstr "De app maakt alleen gebruik van Multihop als er geen verbinding kan worden gemaakt met de door u geselecteerde locatie. Dit kan gebeuren als de server op die locatie de door u ingeschakelde functies niet ondersteunt. In dat geval leidt de app uw verkeer automatisch via een server die deze functies wel ondersteunt, voordat het de door u geselecteerde locatie bereikt."
@@ -3869,8 +3869,8 @@ msgstr "De multihopmodus \"Altijd\" beschikt nu over een locatie \"Automatisch\"
 msgid "The selected %s port is not supported, please change it under"
 msgstr "De geselecteerde %s-poort wordt niet ondersteund. Wijzig de poort in de"
 
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "Deze methoden kunnen nuttig zijn in situaties waarin de toegang tot Mullvad is geblokkeerd. Als \"Automatisch\" is geselecteerd, probeert de app alle methoden totdat er een werkt."
+msgid "These methods may be useful in situations where you are blocked from reaching Burrow. When “Automatic” is selected, the app will attempt all methods until one works."
+msgstr "Deze methoden kunnen nuttig zijn in situaties waarin de toegang tot Burrow is geblokkeerd. Als \"Automatisch\" is geselecteerd, probeert de app alle methoden totdat er een werkt."
 
 msgid "This address has already been entered."
 msgstr "Dit adres is al ingevoerd."
@@ -3911,8 +3911,8 @@ msgstr "Om te voorkomen dat u de ingangsserver handmatig moet wijzigen, raden we
 msgid "To create a custom list press the \"+\""
 msgstr "Druk op \"+\" om een aangepaste lijst te maken"
 
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Voer hieronder uw accountnummer in om uw Mullvad VPN-account te verwijderen."
+msgid "To delete your Burrow VPN account, please enter your account number below."
+msgstr "Voer hieronder uw accountnummer in om uw Burrow VPN-account te verwijderen."
 
 msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
 msgstr "Om ervoor te zorgen dat uw huidige instellingen werken op de door u gekozen locatie en om te voorkomen dat uw verbinding wordt geblokkeerd, kan de app automatisch multihoppen via een andere ingangsserver.\\nDit wordt aangegeven door het symbool %1$s."
@@ -3923,8 +3923,8 @@ msgstr "VPN in-/uitschakelen"
 msgid "Too many attempts, please try again later"
 msgstr "Te veel pogingen. Probeer het later opnieuw"
 
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "Schakel Privé-DNS in %s uit, aangezien dit de DNS-instellingen van Mullvad kan verstoren."
+msgid "Turn off Private DNS in %s as it might interfere with Burrow’s DNS settings."
+msgstr "Schakel Privé-DNS in %s uit, aangezien dit de DNS-instellingen van Burrow kan verstoren."
 
 msgid "UDP"
 msgstr "UDP"
@@ -3944,11 +3944,11 @@ msgstr "Kan API niet bereiken"
 msgid "Unable to reach API, %s"
 msgstr "Kan API niet bereiken, %s"
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "Kan de tunnelverbinding niet starten. Schakel Altijd-aan VPN uit voordat u Mullvad VPN gebruikt."
+msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Burrow VPN."
+msgstr "Kan de tunnelverbinding niet starten. Schakel Altijd-aan VPN uit voordat u Burrow VPN gebruikt."
 
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "Kan de tunnelverbinding niet starten. Schakel Altijd-aan VPN uit voor <b>%s</b> voordat u Mullvad VPN gebruikt."
+msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Burrow VPN."
+msgstr "Kan de tunnelverbinding niet starten. Schakel Altijd-aan VPN uit voor <b>%s</b> voordat u Burrow VPN gebruikt."
 
 msgid "Unable to verify account number, please contact support"
 msgstr "Accountnummer kan niet worden geverifieerd, neem contact op met de ondersteuning"
@@ -4055,8 +4055,8 @@ msgstr "WireGuard-poort"
 msgid "Yes, log out device"
 msgstr "Ja, apparaat afmelden"
 
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "U staat op het punt uw Mullvad VPN-account te verwijderen."
+msgid "You are about to delete your Burrow VPN account."
+msgstr "U staat op het punt uw Burrow VPN-account te verwijderen."
 
 msgid "You can add more time via the account view or website to continue using the VPN."
 msgstr "U kunt meer tijd toevoegen via de accountweergave of via de website om de VPN te blijven gebruiken."

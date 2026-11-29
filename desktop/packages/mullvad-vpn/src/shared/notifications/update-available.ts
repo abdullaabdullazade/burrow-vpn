@@ -9,6 +9,7 @@ import {
   SystemNotificationProvider,
   SystemNotificationSeverityType,
 } from './notification';
+import { selfHosted } from '../constants';
 
 interface UpdateAvailableNotificationContext {
   suggestedUpgrade?: AppVersionInfoSuggestedUpgrade;
@@ -19,6 +20,9 @@ export class UpdateAvailableNotificationProvider implements SystemNotificationPr
   public constructor(private context: UpdateAvailableNotificationContext) {}
 
   public mayDisplay() {
+    if (selfHosted.hideUpdateNotifications) {
+      return false;
+    }
     return this.context.suggestedUpgrade?.version ? true : false;
   }
 

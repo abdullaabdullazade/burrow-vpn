@@ -36,7 +36,7 @@ export function AntiCensorshipView() {
                       // TRANSLATORS: First paragraph of description text in anti-censorship view
                       messages.pgettext(
                         'anti-censorship-view',
-                        'These methods may be useful in situations where you are blocked from reaching Mullvad. When "Automatic" is selected, the app will attempt all methods until one works.',
+                        'These methods may be useful in situations where you are blocked from reaching Burrow. When "Automatic" is selected, the app will attempt all methods until one works.',
                       )
                     }
                   </Text>

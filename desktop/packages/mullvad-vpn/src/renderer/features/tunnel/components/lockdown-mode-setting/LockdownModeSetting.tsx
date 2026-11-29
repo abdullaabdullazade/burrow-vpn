@@ -29,7 +29,7 @@ export function LockdownModeSetting(props: LockdownModeSettingProps) {
                     // TRANSLATORS: %(lockdownModeSettingName)s - The name of the Lockdown mode setting
                     messages.pgettext(
                       'vpn-settings-view',
-                      'With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Mullvad app. Your network traffic will be blocked if you manually disconnect or quit the app.',
+                      'With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Burrow app. Your network traffic will be blocked if you manually disconnect or quit the app.',
                     ),
                     { lockdownModeSettingName },
                   )}

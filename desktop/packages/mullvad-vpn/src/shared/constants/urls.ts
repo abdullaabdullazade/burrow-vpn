@@ -1,11 +1,13 @@
-// This should only contain links to the mullvad website
-// No links to other websites should be added
+// Burrow: links point at the project repository instead of the Mullvad website.
+// Only these URLs may be opened from the app (see main/index.ts).
+const repo = 'https://github.com/abdullaabdullazade/burrow';
+
 export const urls = {
-  purchase: 'https://mullvad.net/account/',
-  faq: 'https://mullvad.net/help/tag/mullvad-app/',
-  privacyGuide: 'https://mullvad.net/help/first-steps-towards-online-privacy/',
-  download: 'https://mullvad.net/download/vpn/',
-  lanShare: 'https://mullvad.net/help/using-mullvad-vpn-app#lan-share',
+  purchase: `${repo}#setup`,
+  faq: `${repo}#good-to-know`,
+  privacyGuide: `${repo}#readme`,
+  download: `${repo}/releases/`,
+  lanShare: `${repo}#good-to-know`,
 } as const;
 
 type BaseUrl = (typeof urls)[keyof typeof urls];

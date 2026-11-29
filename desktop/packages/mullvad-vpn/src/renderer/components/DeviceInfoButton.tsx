@@ -9,13 +9,13 @@ export default function DeviceInfoButton() {
         <Info.Dialog.Text>
           {messages.pgettext(
             'device-management',
-            'This is the name assigned to the device. Each device logged in on a Mullvad account gets a unique name that helps you identify it when you manage your devices in the app or on the website.',
+            'This is the name assigned to the device. Each device logged in on a Burrow account gets a unique name that helps you identify it when you manage your devices in the app or on the website.',
           )}
         </Info.Dialog.Text>
         <Info.Dialog.Text>
           {messages.pgettext(
             'device-management',
-            'You can have up to 5 devices logged in on one Mullvad account.',
+            'You can have up to 5 devices logged in on one Burrow account.',
           )}
         </Info.Dialog.Text>
         <Info.Dialog.Text>

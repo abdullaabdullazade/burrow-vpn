@@ -11,6 +11,7 @@ import {
   SystemNotificationProvider,
   SystemNotificationSeverityType,
 } from './notification';
+import { selfHosted } from '../constants';
 
 interface UnsupportedVersionNotificationContext {
   supported: boolean;
@@ -25,7 +26,7 @@ export class UnsupportedVersionNotificationProvider
   public constructor(private context: UnsupportedVersionNotificationContext) {}
 
   public mayDisplay() {
-    return this.context.consistent && !this.context.supported;
+    return !selfHosted.hideUpdateNotifications && this.context.consistent && !this.context.supported;
   }
 
   public getSystemNotification(): SystemNotification {

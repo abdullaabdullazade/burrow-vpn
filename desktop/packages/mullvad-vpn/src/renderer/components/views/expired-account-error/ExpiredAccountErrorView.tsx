@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
 import { sprintf } from 'sprintf-js';
 
-import { urls } from '../../../../shared/constants';
+import { selfHosted, urls } from '../../../../shared/constants';
 import { messages } from '../../../../shared/gettext';
 import log from '../../../../shared/logging';
 import { RoutePath } from '../../../../shared/routes';
@@ -93,16 +93,20 @@ function ExpiredAccountErrorViewComponent() {
                 </Button>
               )}
 
-              <ExternalPaymentButton />
+              {!selfHosted.hidePurchase && (
+                <>
+                  <ExternalPaymentButton />
 
-              <Button color="success" onClick={navigateToRedeemVoucher}>
-                <Button.Text>
-                  {
-                    // TRANSLATORS: Button label for navigating to the voucher redemption view.
-                    messages.pgettext('connect-view', 'Redeem voucher')
-                  }
-                </Button.Text>
-              </Button>
+                  <Button color="success" onClick={navigateToRedeemVoucher}>
+                    <Button.Text>
+                      {
+                        // TRANSLATORS: Button label for navigating to the voucher redemption view.
+                        messages.pgettext('connect-view', 'Redeem voucher')
+                      }
+                    </Button.Text>
+                  </Button>
+                </>
+              )}
             </FlexColumn>
 
             <LockdownModeAlert />

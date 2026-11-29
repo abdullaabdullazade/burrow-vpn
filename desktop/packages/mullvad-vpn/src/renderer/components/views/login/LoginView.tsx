@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { sprintf } from 'sprintf-js';
 import styled from 'styled-components';
 
-import { Url } from '../../../../shared/constants';
+import { selfHosted, Url } from '../../../../shared/constants';
 import { AccountDataError, AccountNumber } from '../../../../shared/daemon-rpc-types';
 import { messages } from '../../../../shared/gettext';
 import { useAppContext } from '../../../context';
@@ -162,7 +162,7 @@ class Login extends React.Component<IProps, IState> {
                   <StyledLine margin={{ vertical: 'small', left: 'small' }} />
                 </Flex>
               </View.Container>
-              {this.createFooter()}
+              {!selfHosted.hideAccountCreation && this.createFooter()}
             </FlexColumn>
           </View.Container>
         </View.Content>
@@ -260,7 +260,7 @@ class Login extends React.Component<IProps, IState> {
         // TRANSLATORS: to fetch the list of registered devices.
         return messages.gettext('Failed to fetch list of devices');
       case 'communication':
-        return 'api.mullvad.net is blocked, please check your firewall';
+        return 'The Burrow API server is unreachable, please check your firewall';
       default:
         return messages.pgettext('login-view', 'Unknown error');
     }

@@ -482,7 +482,7 @@ export default class UserInterface implements WindowControllerDelegate {
 
     const template: Electron.MenuItemConstructorOptions[] = [
       {
-        label: 'Mullvad VPN',
+        label: 'Burrow VPN',
         submenu: mullvadVpnSubmenu,
       },
       {
@@ -502,7 +502,7 @@ export default class UserInterface implements WindowControllerDelegate {
   private setLinuxAppMenu() {
     const template: Electron.MenuItemConstructorOptions[] = [
       {
-        label: 'Mullvad VPN',
+        label: 'Burrow VPN',
         submenu: [{ role: 'quit' }],
       },
     ];
@@ -679,7 +679,7 @@ export default class UserInterface implements WindowControllerDelegate {
       }
     }
 
-    return 'Mullvad VPN';
+    return 'Burrow VPN';
   }
 
   private createLocationString(location?: ILocation): string | undefined {
@@ -704,7 +704,7 @@ export default class UserInterface implements WindowControllerDelegate {
     const template: Electron.MenuItemConstructorOptions[] = [
       {
         label: sprintf(messages.pgettext('tray-icon-context-menu', 'Open %(mullvadVpn)s'), {
-          mullvadVpn: 'Mullvad VPN',
+          mullvadVpn: 'Burrow VPN',
         }),
         click: () => this.windowController.show(),
       },

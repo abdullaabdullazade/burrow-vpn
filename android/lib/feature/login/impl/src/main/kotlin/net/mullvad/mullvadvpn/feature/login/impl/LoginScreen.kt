@@ -117,6 +117,11 @@ import net.mullvad.mullvadvpn.lib.ui.theme.AppTheme
 import net.mullvad.mullvadvpn.lib.ui.theme.Dimens
 import org.koin.androidx.compose.koinViewModel
 
+
+// Burrow: accounts are issued by the server admin (burrow-admin), so the
+// self-service "Create account" flow is hidden.
+private const val SHOW_CREATE_ACCOUNT = false
+
 @Preview("Default|Loading.LoggingIn|Loading.CreatingAccount|LoginError|Success")
 @Composable
 private fun PreviewLoginScreen(
@@ -286,15 +291,17 @@ private fun LoginScreen(
                         text = stringResource(id = R.string.log_in),
                         modifier = Modifier.testTag(LOGIN_BUTTON_TEST_TAG),
                     )
-                    Spacer(modifier = Modifier.height(Dimens.largePadding))
-                    OrDivier()
-                    Spacer(modifier = Modifier.height(Dimens.mediumSpacer))
-                    PrimaryTextButton(
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                        text = stringResource(id = R.string.create_new_account),
-                        isEnabled = state.loginState is LoginState.Idle,
-                        onClick = onCreateAccountClick,
-                    )
+                    if (SHOW_CREATE_ACCOUNT) {
+                        Spacer(modifier = Modifier.height(Dimens.largePadding))
+                        OrDivier()
+                        Spacer(modifier = Modifier.height(Dimens.mediumSpacer))
+                        PrimaryTextButton(
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                            text = stringResource(id = R.string.create_new_account),
+                            isEnabled = state.loginState is LoginState.Idle,
+                            onClick = onCreateAccountClick,
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.weight(BOTTOM_SPACER_WEIGHT))

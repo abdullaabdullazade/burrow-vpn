@@ -2,7 +2,7 @@ import { sprintf } from 'sprintf-js';
 
 import { messages } from '../../shared/gettext';
 import { closeToExpiry, formatRemainingTime } from '../account-expiry';
-import { urls } from '../constants';
+import { selfHosted, urls } from '../constants';
 import {
   InAppNotification,
   InAppNotificationProvider,
@@ -22,7 +22,7 @@ export class CloseToAccountExpiryNotificationProvider
 {
   public constructor(private context: CloseToAccountExpiryNotificationContext) {}
 
-  public mayDisplay = () => closeToExpiry(this.context.accountExpiry);
+  public mayDisplay = () => !selfHosted.hidePurchase && closeToExpiry(this.context.accountExpiry);
 
   public getSystemNotification(): SystemNotification {
     const message = sprintf(

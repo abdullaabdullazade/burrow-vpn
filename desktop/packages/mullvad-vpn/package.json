@@ -1,16 +1,16 @@
 {
   "name": "mullvad-vpn",
   "version": "0.0.0",
-  "productName": "Mullvad VPN",
+  "productName": "Burrow VPN",
   "private": true,
-  "description": "Mullvad VPN client",
+  "description": "Burrow VPN client, the Mullvad VPN app pointed at your own server",
   "main": "build/main.js",
   "author": {
-    "name": "Mullvad VPN",
-    "email": "support@mullvadvpn.net"
+    "name": "Burrow",
+    "email": "89068450+abdullaabdullazade@users.noreply.github.com"
   },
   "type": "module",
-  "repository": "https://github.com/mullvad/mullvadvpn-app",
+  "repository": "https://github.com/abdullaabdullazade/burrow",
   "license": "GPL-3.0-or-later",
   "dependencies": {
     "@grpc/grpc-js": "^1.14.5",
