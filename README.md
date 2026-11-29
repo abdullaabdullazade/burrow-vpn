@@ -77,6 +77,10 @@ The Mullvad app doesn't read WireGuard `.conf` files. It logs in, registers its 
 
 ## Setup
 
+> **Never rented a server or built an app?** Follow the **[step-by-step guide](docs/GUIDE.md)**. It covers everything from renting a server to installing the app on your phone, written for non-technical people.
+
+The short version:
+
 ### 1. Server
 
 You need Ubuntu 22.04 or 24.04, a public IPv4 address and a hostname that points at the server. No domain? A free `name.1-2-3-4.sslip.io` name works, where `1-2-3-4` is your IP with dashes.
@@ -118,18 +122,14 @@ export BURROW_API_HOST=vpn.example.com
 export BURROW_API_IP=203.0.113.10
 ```
 
-**Linux daemon + CLI** (tested):
+| Platform | Command (from the repo root) | Status |
+|---|---|---|
+| Android APK | `./scripts/setup-rust android && cd android && ./gradlew assembleOssProdDebug` | ✅ built and checked |
+| Linux (.rpm / .deb) | `./scripts/setup-rust linux && ./build.sh --optimize --disable-update-notification` | ✅ built and checked |
+| Windows (.exe) | `./build.sh --optimize` in Git Bash | ⚠️ not tested yet |
+| Linux daemon + CLI only | `cargo build --release -p mullvad-daemon -p mullvad-cli` | ✅ connected end to end |
 
-```bash
-# Fedora
-sudo dnf install protobuf-devel libmnl-devel libnftnl-devel dbus-devel
-# Debian/Ubuntu
-sudo apt install protobuf-compiler libprotobuf-dev libmnl-dev libnftnl-dev libdbus-1-dev
-
-cargo build --release -p mullvad-daemon -p mullvad-cli
-```
-
-**Desktop app (Linux/Windows/macOS) and Android**: follow upstream's [BuildInstructions.md](BuildInstructions.md) and [android/BuildInstructions.md](android/BuildInstructions.md) with the two variables above exported.
+System packages, the Android SDK/NDK and Windows tooling are covered in the [guide](docs/GUIDE.md#7-build-the-apps).
 
 > Don't run Burrow alongside the official Mullvad app on the same machine. Both manage the same firewall tables.
 
@@ -145,7 +145,7 @@ Open the app, enter the account number from `burrow-admin add` and press **Conne
 - **The Shadowsocks password is public** (`mullvad`), just like on Mullvad's own relays. Shadowsocks is there to get past DPI, not for secrecy. WireGuard does the real encryption.
 - **No quantum-resistant tunnels.** Mullvad's post-quantum key exchange service isn't part of the self-hosted stack.
 - **One server per install.** The relay list format supports many servers, but `install.sh` sets up one.
-- **Branding.** The app UI still says "Mullvad" in places. Renaming it in the desktop and Android apps is ongoing.
+- **Branding.** The apps say "Burrow VPN" everywhere you can see. Internal names (`mullvad-daemon`, the `mullvad` CLI, config paths) stay as upstream so Mullvad's updates can still be merged.
 
 ## Development
 

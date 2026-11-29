@@ -190,7 +190,9 @@ ln -sf /etc/nginx/sites-available/burrow /etc/nginx/sites-enabled/burrow
 nginx -t && systemctl reload nginx
 
 systemctl daemon-reload
-systemctl enable --now burrow-dns burrow-ss burrow-api
+systemctl enable burrow-dns burrow-ss burrow-api
+# restart so a re-run picks up changed settings (location, ports)
+systemctl restart "wg-quick@$WG_IF" burrow-dns burrow-ss burrow-api
 
 certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect \
   -d "$API_HOST" -d "ipv4.$API_HOST" -d "ipv6.$API_HOST"
