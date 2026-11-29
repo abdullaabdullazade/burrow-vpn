@@ -26,7 +26,13 @@ GO_VERSION="${GO_VERSION:-1.25.4}"
 [ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
 EXT_IF="$(ip route show default | awk '{print $5; exit}')"
-PUBLIC_IP="${PUBLIC_IP:-$(ip -4 addr show "$EXT_IF" | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)}"
+# The address the apps will dial. Taken from API_HOST's DNS record, because on
+# many clouds (AWS, GCP, Oracle) the public IP is not on any interface.
+PUBLIC_IP="${PUBLIC_IP:-$(getent ahostsv4 "$API_HOST" | awk '{print $1; exit}')}"
+if [ -z "$PUBLIC_IP" ]; then
+  echo "Cannot resolve $API_HOST. Point it at this server first (see the guide), or set PUBLIC_IP=..."
+  exit 1
+fi
 echo "host=$API_HOST ip=$PUBLIC_IP iface=$EXT_IF wg=$WG_IF:$WG_PORT ss=$SS_PORT"
 
 for p in "$WG_PORT" "$SS_PORT"; do
