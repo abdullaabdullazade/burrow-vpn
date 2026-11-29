@@ -2,6 +2,7 @@ import { messages } from '../../../shared/gettext';
 import { IChangelog } from '../../../shared/ipc-types';
 import { InAppNotification, InAppNotificationProvider } from '../../../shared/notifications';
 import { RoutePath } from '../../../shared/routes';
+import { selfHosted } from '../../../shared/constants/self-hosted';
 
 interface NewVersionNotificationContext {
   currentVersion: string;
@@ -15,6 +16,7 @@ export class NewVersionNotificationProvider implements InAppNotificationProvider
 
   public mayDisplay = () => {
     return (
+      !selfHosted.hideChangelogNotification &&
       this.context.displayedForVersion !== this.context.currentVersion &&
       this.context.changelog.length > 0
     );

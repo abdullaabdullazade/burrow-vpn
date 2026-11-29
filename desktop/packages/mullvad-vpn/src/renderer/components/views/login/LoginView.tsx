@@ -149,18 +149,20 @@ class Login extends React.Component<IProps, IState> {
 
                   {this.createLoginForm()}
                 </FlexColumn>
-                <Flex justifyContent="center">
-                  <StyledLine margin={{ vertical: 'small', right: 'small' }} />
-                  <Text variant="labelTinySemiBold">
-                    {
-                      // TRANSLATORS: Text shown between two horizontal lines above the "create account" button.
-                      // TRANSLATORS: In this context it is used to separate the users alternative of logging in
-                      // TRANSLATORS: or creating a new account, "Login or Create a new account".
-                      messages.pgettext('login-view', 'Or')
-                    }
-                  </Text>
-                  <StyledLine margin={{ vertical: 'small', left: 'small' }} />
-                </Flex>
+                {!selfHosted.hideAccountCreation && (
+                  <Flex justifyContent="center">
+                    <StyledLine margin={{ vertical: 'small', right: 'small' }} />
+                    <Text variant="labelTinySemiBold">
+                      {
+                        // TRANSLATORS: Text shown between two horizontal lines above the "create account" button.
+                        // TRANSLATORS: In this context it is used to separate the users alternative of logging in
+                        // TRANSLATORS: or creating a new account, "Login or Create a new account".
+                        messages.pgettext('login-view', 'Or')
+                      }
+                    </Text>
+                    <StyledLine margin={{ vertical: 'small', left: 'small' }} />
+                  </Flex>
+                )}
               </View.Container>
               {!selfHosted.hideAccountCreation && this.createFooter()}
             </FlexColumn>

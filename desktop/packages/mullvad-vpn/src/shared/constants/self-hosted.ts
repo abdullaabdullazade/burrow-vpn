@@ -8,4 +8,6 @@ export const selfHosted = {
   hideAccountCreation: true,
   // Update / unsupported-version notifications that link to Mullvad releases.
   hideUpdateNotifications: true,
+  // "New version installed" banner; the bundled changelog is Mullvad's.
+  hideChangelogNotification: true,
 } as const;

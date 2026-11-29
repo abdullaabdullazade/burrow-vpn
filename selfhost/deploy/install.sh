@@ -35,12 +35,16 @@ if [ -z "$PUBLIC_IP" ]; then
 fi
 echo "host=$API_HOST ip=$PUBLIC_IP iface=$EXT_IF wg=$WG_IF:$WG_PORT ss=$SS_PORT"
 
-for p in "$WG_PORT" "$SS_PORT"; do
-  if ss -ulpn | grep -q ":$p "; then echo "udp port $p is busy"; exit 1; fi
-done
+# Ports must be free, unless they belong to a previous run of this installer.
+if ss -ulpn | grep -q ":$WG_PORT " && [ "$(wg show "$WG_IF" listen-port 2>/dev/null)" != "$WG_PORT" ]; then
+  echo "udp port $WG_PORT is used by something else; pick another with WG_PORT=..."; exit 1
+fi
+if ss -ulpn | grep ":$SS_PORT " | grep -qv burrow-ssserve; then
+  echo "udp port $SS_PORT is used by something else; pick another with SS_PORT=..."; exit 1
+fi
 
 apt-get update -qq
-apt-get install -y -qq wireguard-tools dnsmasq nginx certbot python3-certbot-nginx curl iptables >/dev/null
+apt-get install -y -qq wireguard-tools dnsmasq nginx certbot python3-certbot-nginx curl iptables xz-utils python3 >/dev/null
 # dnsmasq is only used through our own unit below
 systemctl disable --now dnsmasq 2>/dev/null || true
 sysctl -qw net.ipv4.ip_forward=1
@@ -193,7 +197,7 @@ server {
 }
 EOF
 ln -sf /etc/nginx/sites-available/burrow /etc/nginx/sites-enabled/burrow
-nginx -t && systemctl reload nginx
+nginx -t && systemctl enable --now nginx && systemctl reload nginx
 
 systemctl daemon-reload
 systemctl enable burrow-dns burrow-ss burrow-api
