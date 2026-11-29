@@ -54,7 +54,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq protobuf-compiler libprotobuf-dev libmnl-dev libnftnl-dev libdbus-1-dev
       - name: Toolchain (from rust-toolchain.toml)
-        run: rustup show active-toolchain || rustup toolchain install
+        run: |
+          rustup toolchain install --profile minimal --component rustfmt
+          rustup show active-toolchain
       - uses: Swatinem/rust-cache@v2
       - name: rustfmt (files changed from upstream)
         run: |
