@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Burrow architecture</title>
+  <defs>
+    <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#FFD524"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4CD38A"/>
+    </marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9FB3C8"/>
+    </marker>
+    <style>
+      .box { fill: #1B2E45; stroke: #2F4C6E; stroke-width: 1.5; }
+      .t { fill: #FFFFFF; font-size: 16px; font-weight: 600; }
+      .s { fill: #9FB3C8; font-size: 12.5px; }
+      .lbl { font-size: 12.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" rx="18" fill="#0F1B2A"/>
+
+  <!-- header -->
+  <text x="40" y="54" fill="#FFD524" font-size="24" font-weight="700">Burrow architecture</text>
+  <text x="40" y="80" class="s" font-size="14">Mullvad app fork · self-hosted Mullvad-compatible API · WireGuard hidden inside Shadowsocks</text>
+
+  <!-- clients -->
+  <rect x="40" y="118" width="260" height="400" rx="14" fill="none" stroke="#2F4C6E" stroke-dasharray="6 5"/>
+  <text x="60" y="144" class="s" font-weight="600" letter-spacing="1">YOUR DEVICES</text>
+  <rect x="60" y="160" width="220" height="110" rx="10" class="box"/>
+  <text x="80" y="192" class="t">Phone</text>
+  <text x="80" y="214" class="s">Burrow app · Android</text>
+  <text x="80" y="236" class="s">login with a 16-digit</text>
+  <text x="80" y="254" class="s">account number</text>
+  <rect x="60" y="290" width="220" height="110" rx="10" class="box"/>
+  <text x="80" y="322" class="t">Laptop</text>
+  <text x="80" y="344" class="s">Burrow app · desktop</text>
+  <text x="80" y="366" class="s">Linux · Windows · macOS</text>
+  <text x="80" y="384" class="s">daemon + WireGuard + SS</text>
+  <text x="60" y="440" class="s">Each device generates its own</text>
+  <text x="60" y="458" class="s">WireGuard key and registers the</text>
+  <text x="60" y="476" class="s">public half with the API.</text>
+
+  <!-- DPI zone -->
+  <rect x="336" y="118" width="208" height="400" rx="14" fill="#1A2533" stroke="#3B4C61" stroke-dasharray="4 4"/>
+  <text x="440" y="144" text-anchor="middle" class="s" font-weight="600" letter-spacing="1">ISP / WI-FI · DPI</text>
+  <g transform="translate(352 400)">
+    <circle cx="8" cy="0" r="6" fill="#E5484D"/>
+    <text x="22" y="4" fill="#E5484D" class="lbl">plain WireGuard</text>
+    <text x="22" y="22" class="s">fingerprinted, 42–93% loss</text>
+    <circle cx="8" cy="48" r="6" fill="#4CD38A"/>
+    <text x="22" y="52" fill="#4CD38A" class="lbl">WireGuard in Shadowsocks</text>
+    <text x="22" y="70" class="s">looks random, 0% loss</text>
+  </g>
+
+  <!-- server -->
+  <rect x="580" y="118" width="580" height="440" rx="14" fill="#13243A" stroke="#FFD524" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="600" y="144" fill="#FFD524" font-size="12.5" font-weight="700" letter-spacing="1">YOUR SERVER · UBUNTU</text>
+
+  <rect x="604" y="160" width="230" height="74" rx="10" class="box"/>
+  <text x="622" y="190" class="t">nginx :443</text>
+  <text x="622" y="212" class="s">Let's Encrypt TLS (pinned root)</text>
+
+  <rect x="900" y="160" width="236" height="74" rx="10" class="box"/>
+  <text x="918" y="190" class="t">burrow-api (Go)</text>
+  <text x="918" y="212" class="s">accounts · devices · relay list</text>
+
+  <rect x="604" y="300" width="230" height="74" rx="10" class="box"/>
+  <text x="622" y="330" class="t">Shadowsocks :51900</text>
+  <text x="622" y="352" class="s">forwards only to WireGuard</text>
+
+  <rect x="900" y="300" width="236" height="74" rx="10" class="box"/>
+  <text x="918" y="330" class="t">WireGuard wg-burrow</text>
+  <text x="918" y="352" class="s">10.99.0.0/16 · one peer per device</text>
+
+  <rect x="604" y="456" width="230" height="74" rx="10" class="box"/>
+  <text x="622" y="486" class="t">dnsmasq 10.99.0.1</text>
+  <text x="622" y="508" class="s">DNS inside the tunnel</text>
+
+  <rect x="900" y="456" width="236" height="74" rx="10" class="box"/>
+  <text x="918" y="486" class="t">NAT → internet</text>
+  <text x="918" y="508" class="s">clients can't reach other services</text>
+
+  <!-- control plane -->
+  <line x1="300" y1="197" x2="600" y2="197" stroke="#FFD524" stroke-width="2.5" marker-end="url(#ay)"/>
+  <text x="440" y="186" text-anchor="middle" fill="#FFD524" class="lbl">① HTTPS · login, key, relay list</text>
+  <line x1="834" y1="197" x2="896" y2="197" stroke="#FFD524" stroke-width="2.5" marker-end="url(#ay)"/>
+  <line x1="1018" y1="234" x2="1018" y2="296" stroke="#FFD524" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ay)"/>
+  <text x="1028" y="270" fill="#FFD524" class="lbl">wg set peer</text>
+
+  <!-- data plane -->
+  <line x1="300" y1="337" x2="600" y2="337" stroke="#4CD38A" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="440" y="326" text-anchor="middle" fill="#4CD38A" class="lbl">② tunnel · Shadowsocks UDP</text>
+  <line x1="834" y1="337" x2="896" y2="337" stroke="#4CD38A" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="865" y="392" text-anchor="middle" class="s">127.0.0.1:51820</text>
+  <line x1="1018" y1="374" x2="1018" y2="452" stroke="#4CD38A" stroke-width="2.5" marker-end="url(#ag)"/>
+  <path d="M930 374 V420 H719 V452" fill="none" stroke="#9FB3C8" stroke-width="2" marker-end="url(#aw)"/>
+  <text x="726" y="414" class="s">DNS</text>
+
+  <!-- legend -->
+  <g transform="translate(40 596)">
+    <line x1="0" y1="0" x2="34" y2="0" stroke="#FFD524" stroke-width="2.5"/>
+    <text x="44" y="5" class="s">control plane: Mullvad-compatible API over HTTPS</text>
+    <line x1="380" y1="0" x2="414" y2="0" stroke="#4CD38A" stroke-width="2.5"/>
+    <text x="424" y="5" class="s">data plane: WireGuard wrapped in Shadowsocks</text>
+    <line x1="760" y1="0" x2="794" y2="0" stroke="#9FB3C8" stroke-width="2"/>
+    <text x="804" y="5" class="s">DNS resolved on the server</text>
+  </g>
+</svg>

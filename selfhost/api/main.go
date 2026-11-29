@@ -137,6 +137,12 @@ func main() {
 	admin.HandleFunc("DELETE /accounts/{number}", s.adminDeleteAccount)
 	go func() { log.Fatal(http.ListenAndServe(cfg.AdminListen, admin)) }()
 
+	log.Printf("listening on %s (admin %s)", cfg.Listen, cfg.AdminListen)
+	log.Fatal(http.ListenAndServe(cfg.Listen, logRequests(s.routes())))
+}
+
+// routes serves the subset of the Mullvad API the app uses.
+func (s *Server) routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /auth/v1/token", s.createToken)
 	mux.HandleFunc("GET /accounts/v1/accounts/me", s.auth(s.accountMe))
@@ -167,8 +173,7 @@ func main() {
 		log.Printf("unhandled %s %s host=%s", r.Method, r.URL.Path, r.Host)
 		http.NotFound(w, r)
 	})
-	log.Printf("listening on %s (admin %s)", cfg.Listen, cfg.AdminListen)
-	log.Fatal(http.ListenAndServe(cfg.Listen, logRequests(mux)))
+	return mux
 }
 
 func logRequests(h http.Handler) http.Handler {

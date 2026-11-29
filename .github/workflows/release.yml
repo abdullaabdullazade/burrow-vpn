@@ -1,0 +1,43 @@
+name: Release
+
+# Push a tag like `v0.1.0` to publish the server binaries.
+# Client apps are not published here: they have to be built with your own
+# server address (BURROW_API_HOST / BURROW_API_IP), see the README.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  server:
+    name: Server binaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: selfhost/api/go.mod
+      - name: Test
+        working-directory: selfhost/api
+        run: go test -count=1 ./...
+      - name: Build
+        working-directory: selfhost/api
+        run: |
+          mkdir -p ../../dist
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags "-s -w" \
+              -o "../../dist/burrow-api-linux-$arch" .
+          done
+      - name: Bundle deploy scripts
+        run: |
+          tar -czf dist/burrow-selfhost.tar.gz selfhost
+          (cd dist && sha256sum -- * > SHA256SUMS)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Burrow $GITHUB_REF_NAME" --generate-notes

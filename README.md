@@ -8,6 +8,11 @@
 Self-hosted WireGuard with Shadowsocks obfuscation that gets through DPI.</p>
 
 <p align="center">
+  <a href="https://github.com/abdullaabdullazade/burrow/actions/workflows/ci.yml"><img src="https://github.com/abdullaabdullazade/burrow/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
+</p>
+
+<p align="center">
   <a href="#setup">Setup</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#good-to-know">Good to know</a>
@@ -44,16 +49,9 @@ The network itself was fine. WireGuard was being fingerprinted and throttled. If
 
 The Mullvad app doesn't read WireGuard `.conf` files. It logs in, registers its device key and downloads the server list from the Mullvad API. So instead of rewriting the app, Burrow runs a **small Mullvad-compatible API** on your server and changes only a handful of lines in the client.
 
-```
- phone / laptop (Burrow app)
-        │  1. log in with a 16-digit account number, register device key, fetch relay list
-        ▼
- https://your-domain ── nginx + Let's Encrypt ── burrow-api (Go)
-        │                                           │  wg set peer …
-        │  2. tunnel: Shadowsocks (UDP) ───────────▶ WireGuard ─▶ NAT ─▶ internet
-        ▼
- DNS is resolved by the server, inside the tunnel
-```
+<p align="center">
+  <img src="graphics/burrow/architecture.svg" alt="Burrow architecture: devices talk to burrow-api over HTTPS for login and keys, and send WireGuard wrapped in Shadowsocks through the DPI to the server, which forwards it to WireGuard, DNS and NAT" width="100%">
+</p>
 
 ### Server components
 
@@ -148,6 +146,12 @@ Open the app, enter the account number from `burrow-admin add` and press **Conne
 - **No quantum-resistant tunnels.** Mullvad's post-quantum key exchange service isn't part of the self-hosted stack.
 - **One server per install.** The relay list format supports many servers, but `install.sh` sets up one.
 - **Branding.** The app UI still says "Mullvad" in places. Renaming it in the desktop and Android apps is ongoing.
+
+## Development
+
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)) runs on every push: Go vet and tests for the API, shellcheck for the deploy scripts, and Rust formatting, tests and a daemon + CLI build (against a placeholder server).
+- **CD** ([`release.yml`](.github/workflows/release.yml)): pushing a `v*` tag publishes `burrow-api` for linux/amd64 and arm64, plus the deploy scripts, as a GitHub release. Client apps aren't published there, because each one has your server address built in.
+- Mullvad's own workflows are kept, disabled, in [`.github/upstream-workflows`](.github/upstream-workflows).
 
 ## License
 

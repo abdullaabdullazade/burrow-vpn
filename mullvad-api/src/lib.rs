@@ -71,8 +71,8 @@ const APPLE_PAYMENT_URL_PREFIX: &str = "payments/apple/v2";
 #[cfg(target_os = "android")]
 const GOOGLE_PAYMENTS_URL_PREFIX: &str = "payments/google-play/v1";
 
-use mullvad_api_constants::*;
 pub use mullvad_api_constants::API_HOST_DEFAULT;
+use mullvad_api_constants::*;
 
 #[cfg(feature = "api-override")]
 use crate::relay_list_transparency::SigsumPublicKeyParseError;

@@ -1,34 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <title>Burrow</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3350"/>
+      <stop offset="1" stop-color="#294D73"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A3E"/>
+      <stop offset="1" stop-color="#8E5826"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="0.45" stop-color="#FFD524"/>
+      <stop offset="1" stop-color="#FFD524" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="inner"><circle cx="256" cy="256" r="214"/></clipPath>
+  </defs>
+
   <!-- badge -->
   <circle cx="256" cy="256" r="248" fill="#192E45"/>
-  <circle cx="256" cy="256" r="232" fill="none" stroke="#FFD524" stroke-width="10"/>
-  <clipPath id="inner"><circle cx="256" cy="256" r="222"/></clipPath>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#FFD524" stroke-width="12"/>
+
   <g clip-path="url(#inner)">
-    <!-- night sky glow -->
-    <circle cx="256" cy="300" r="190" fill="#22405F"/>
-    <!-- ground -->
-    <rect x="0" y="372" width="512" height="160" fill="#3E2A1C"/>
-    <!-- mound -->
-    <path d="M70 380 C110 250 180 196 256 196 C332 196 402 250 442 380 Z" fill="#8B5A2B"/>
-    <path d="M110 380 C140 282 196 236 256 236 C316 236 372 282 402 380 Z" fill="#A86E37"/>
-    <!-- tunnel entrance -->
-    <path d="M186 380 L186 330 A70 70 0 0 1 326 330 L326 380 Z" fill="#0E1C2B"/>
-    <path d="M206 380 L206 334 A50 50 0 0 1 306 334 L306 380 Z" fill="#081521"/>
-    <!-- light at the end of the tunnel -->
-    <circle cx="256" cy="346" r="15" fill="#FFD524"/>
-    <circle cx="256" cy="346" r="27" fill="#FFD524" opacity="0.18"/>
-    <!-- loose dirt -->
-    <circle cx="150" cy="356" r="7" fill="#6B4423"/>
-    <circle cx="372" cy="350" r="8" fill="#6B4423"/>
-    <circle cx="350" cy="372" r="5" fill="#6B4423"/>
-    <circle cx="166" cy="374" r="5" fill="#6B4423"/>
-    <!-- ground line -->
-    <rect x="0" y="378" width="512" height="6" fill="#2B1C12"/>
+    <rect x="0" y="0" width="512" height="512" fill="url(#sky)"/>
     <!-- stars -->
-    <circle cx="150" cy="150" r="4" fill="#FFD524"/>
-    <circle cx="352" cy="128" r="3" fill="#FFD524"/>
-    <circle cx="390" cy="196" r="3.5" fill="#FFD524"/>
-    <circle cx="118" cy="226" r="3" fill="#FFD524"/>
+    <circle cx="160" cy="150" r="5" fill="#FFD524"/>
+    <circle cx="350" cy="122" r="3.5" fill="#FFD524" opacity="0.85"/>
+    <circle cx="384" cy="190" r="4" fill="#FFD524"/>
+    <circle cx="122" cy="222" r="3" fill="#FFD524" opacity="0.7"/>
+    <!-- hill -->
+    <path d="M30 400 C96 400 130 228 256 228 C382 228 416 400 482 400 Z" fill="url(#hill)"/>
+    <path d="M150 300 C180 262 214 246 256 246" fill="none" stroke="#E2A75C" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+    <!-- tunnel: three rings for depth -->
+    <path d="M178 400 V338 A78 78 0 0 1 334 338 V400 Z" fill="#4A2E14"/>
+    <path d="M196 400 V342 A60 60 0 0 1 316 342 V400 Z" fill="#1A1A24"/>
+    <path d="M216 400 V348 A40 40 0 0 1 296 348 V400 Z" fill="#0B1220"/>
+    <!-- light at the end -->
+    <circle cx="256" cy="356" r="40" fill="url(#glow)" opacity="0.55"/>
+    <circle cx="256" cy="356" r="13" fill="#FFD524"/>
+    <!-- ground -->
+    <rect x="0" y="398" width="512" height="114" fill="#2E1D10"/>
+    <rect x="0" y="398" width="512" height="7" fill="#5C3A1C"/>
+    <circle cx="146" cy="390" r="7" fill="#8E5826"/>
+    <circle cx="368" cy="386" r="9" fill="#8E5826"/>
+    <circle cx="390" cy="394" r="5" fill="#8E5826"/>
   </g>
 </svg>

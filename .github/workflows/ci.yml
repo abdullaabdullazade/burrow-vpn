@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: Self-hosted API (Go)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: selfhost/api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: selfhost/api/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: CGO_ENABLED=0 go build -trimpath -o burrow-api .
+
+  scripts:
+    name: Deploy scripts (shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: shellcheck selfhost/deploy/install.sh selfhost/deploy/burrow-admin
+
+  client:
+    name: Client (Rust)
+    runs-on: ubuntu-latest
+    env:
+      # Placeholder server: CI only checks that the client builds and tests pass.
+      BURROW_API_HOST: vpn.example.com
+      BURROW_API_IP: 203.0.113.10
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v5
+      - name: System dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq protobuf-compiler libprotobuf-dev libmnl-dev libnftnl-dev libdbus-1-dev
+      - name: Toolchain (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: rustfmt (files changed from upstream)
+        run: |
+          rustfmt --check --edition 2024 \
+            mullvad-api/mullvad-api-constants/src/lib.rs \
+            mullvad-api/src/lib.rs \
+            mullvad-daemon/src/geoip.rs \
+            mullvad-tls-client/src/lib.rs \
+            mullvad-types/src/settings/mod.rs \
+            mullvad-types/src/wireguard.rs
+      - name: Tests
+        run: |
+          cargo test --locked -p mullvad-api-constants -p mullvad-types
+          cargo test --locked -p mullvad-tls-client --features releases-cdn
+      - name: Build daemon and CLI
+        run: cargo build --locked -p mullvad-daemon -p mullvad-cli
+      - name: Server address is baked in
+        run: strings target/debug/mullvad-daemon | grep -q vpn.example.com
