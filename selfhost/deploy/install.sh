@@ -60,12 +60,12 @@ cat > "/etc/wireguard/$WG_IF.conf" <<EOF
 Address = $GW/16, fd99:99::1/64
 ListenPort = $WG_PORT
 PostUp = wg set %i private-key /etc/burrow/server.key
-# tunnel clients may reach only DNS, ICMP and the API on this host
-PostUp = iptables -I INPUT -i %i -j DROP; iptables -I INPUT -i %i -p icmp -j ACCEPT; iptables -I INPUT -i %i -p udp --dport 53 -j ACCEPT; iptables -I INPUT -i %i -p tcp --dport 53 -j ACCEPT; iptables -I INPUT -i %i -d $PUBLIC_IP -p tcp --dport 443 -j ACCEPT
+# tunnel clients may reach only DNS, ICMP, the API and SSH on this host
+PostUp = iptables -I INPUT -i %i -j DROP; iptables -I INPUT -i %i -p icmp -j ACCEPT; iptables -I INPUT -i %i -p udp --dport 53 -j ACCEPT; iptables -I INPUT -i %i -p tcp --dport 53 -j ACCEPT; iptables -I INPUT -i %i -d $PUBLIC_IP -p tcp --dport 443 -j ACCEPT; iptables -I INPUT -i %i -d $PUBLIC_IP -p tcp --dport 22 -j ACCEPT
 PostUp = iptables -I FORWARD -i %i -o $EXT_IF -j ACCEPT; iptables -I FORWARD -i $EXT_IF -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 PostUp = iptables -t nat -A POSTROUTING -s $NET -o $EXT_IF -j MASQUERADE
 PostUp = ip6tables -I INPUT -i %i -j DROP; ip6tables -I INPUT -i %i -p ipv6-icmp -j ACCEPT
-PostDown = iptables -D INPUT -i %i -j DROP; iptables -D INPUT -i %i -p icmp -j ACCEPT; iptables -D INPUT -i %i -p udp --dport 53 -j ACCEPT; iptables -D INPUT -i %i -p tcp --dport 53 -j ACCEPT; iptables -D INPUT -i %i -d $PUBLIC_IP -p tcp --dport 443 -j ACCEPT
+PostDown = iptables -D INPUT -i %i -j DROP; iptables -D INPUT -i %i -p icmp -j ACCEPT; iptables -D INPUT -i %i -p udp --dport 53 -j ACCEPT; iptables -D INPUT -i %i -p tcp --dport 53 -j ACCEPT; iptables -D INPUT -i %i -d $PUBLIC_IP -p tcp --dport 443 -j ACCEPT; iptables -D INPUT -i %i -d $PUBLIC_IP -p tcp --dport 22 -j ACCEPT
 PostDown = iptables -D FORWARD -i %i -o $EXT_IF -j ACCEPT; iptables -D FORWARD -i $EXT_IF -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 PostDown = iptables -t nat -D POSTROUTING -s $NET -o $EXT_IF -j MASQUERADE
 PostDown = ip6tables -D INPUT -i %i -j DROP; ip6tables -D INPUT -i %i -p ipv6-icmp -j ACCEPT
